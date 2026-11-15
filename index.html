@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="yeRF_zRvZ5Uw4Dym2dBqWJT7Je1tB3Ay300hFWSek7I" />
+<meta name="description" content="Le Labo du Brevet : cours de physique-chimie de 3e, animations interactives, QCM, exercices corrigés et sujets type brevet. Chapitre Atomes et ions.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Le Labo du Brevet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: carnet de labo — bande d'en-tête avec tuile "tableau périodique", sections empilées sur une colonne de lecture, laboratoires interactifs en panneaux pleine largeur */
+:root{
+  --paper:#f3f6fb; --card:#ffffff; --ink:#132039; --muted:#5a6680; --line:#dbe2ee;
+  --accent:#0d6f96; --accent-soft:#e1f0f6; --hero:#132039; --hero-ink:#eef3fb;
+  --proton:#d1495b; --neutron:#8b95a8; --electron:#2f64d6; --good:#1d8657; --bad:#c2410c;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0d1322; --card:#141c2f; --ink:#e6ecf7; --muted:#9ba7c0; --line:#253049;
+  --accent:#53b6dc; --accent-soft:#16304a; --hero:#0a1020; --hero-ink:#eef3fb;
+  --proton:#f07082; --neutron:#a5aec0; --electron:#7aa2ff; --good:#4cc38a; --bad:#fb8a52; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0d1322; --card:#141c2f; --ink:#e6ecf7; --muted:#9ba7c0; --line:#253049;
+  --accent:#53b6dc; --accent-soft:#16304a; --hero:#0a1020; --hero-ink:#eef3fb;
+  --proton:#f07082; --neutron:#a5aec0; --electron:#7aa2ff; --good:#4cc38a; --bad:#fb8a52; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hero)}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0}
+sup,sub{font-size:.7em;line-height:0}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* En-tête */
+header.hero{background:var(--hero);color:var(--hero-ink)}
+header.hero .wrap{padding-block:28px 34px;display:grid;gap:22px}
+.brand{display:flex;align-items:center;gap:14px}
+.tile{width:62px;height:62px;border:2px solid var(--hero-ink);border-radius:4px;display:grid;grid-template-rows:auto 1fr auto;padding:4px 6px;flex:none}
+.tile .z{font:600 .62rem var(--f-mono)}
+.tile .s{font:800 1.55rem/1 var(--f-display);align-self:center}
+.tile .n{font:400 .5rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;opacity:.8}
+.brand-name{font:800 1.5rem/1.1 var(--f-display)}
+.brand-sub{font-size:.9rem;opacity:.75}
+.hero h1{font-size:clamp(2.1rem,7vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:#7fd3f0}
+.hero .lede{max-width:60ch;opacity:.85}
+.chapters{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chapters li{font-size:.82rem;padding:5px 11px;border-radius:999px;border:1px solid rgba(238,243,251,.3);opacity:.6}
+.chapters li:has(a){opacity:1}
+.chapters a{color:inherit;text-decoration:none}
+.chapters a:hover{text-decoration:underline}
+.chapters li.on{opacity:1;background:#7fd3f0;color:#0a1020;border-color:#7fd3f0;font-weight:700}
+
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:700;font-size:.92rem;padding:12px 10px;border-bottom:3px solid transparent}
+nav.tabs a:hover{color:var(--ink);border-color:var(--line)}
+
+section{padding-block:48px}
+section+section{border-top:1px solid var(--line)}
+.eyebrow{font:600 .75rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.head{display:grid;gap:8px;margin-bottom:26px;max-width:65ch}
+.head p{color:var(--muted)}
+
+/* Cours */
+.course{display:grid;gap:18px}
+.block{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;display:grid;gap:10px;min-width:0}
+.block ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.key{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.dot{display:inline-block;width:.75em;height:.75em;border-radius:50%;vertical-align:-.05em;margin-right:6px}
+.mono{font-family:var(--f-mono);font-size:.92em}
+
+/* Laboratoire atome */
+.lab{background:var(--card);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:760px){.lab{grid-template-columns:1fr}}
+.stage{position:relative;border-right:1px solid var(--line);padding:14px;display:grid;gap:8px;min-width:0}
+@media (max-width:760px){.stage{border-right:0;border-bottom:1px solid var(--line)}}
+canvas{width:100%;display:block}
+.caption{font-size:.8rem;color:var(--muted)}
+.panel{padding:18px;display:grid;gap:16px;align-content:start;min-width:0}
+.readout{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.notation{font:800 2.6rem/1 var(--f-display)}
+.status{font-weight:700;padding:3px 10px;border-radius:999px;font-size:.85rem;border:1.5px solid currentColor}
+.status.atom{color:var(--good)} .status.cation{color:var(--proton)} .status.anion{color:var(--electron)}
+.elname{color:var(--muted);font-size:.95rem}
+.ctrls{display:grid;gap:8px}
+.ctrl{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:8px}
+.ctrl label{font-weight:700;display:flex;align-items:center}
+.step{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:1.3rem;line-height:1}
+.step:hover{border-color:var(--accent)}
+.val{min-width:2.4ch;text-align:center;font:600 1.2rem var(--f-mono)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.93rem}
+.facts dt{color:var(--muted)} .facts dd{margin:0;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.explain{font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:.85rem}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.challenge{border-top:1px dashed var(--line);padding-top:14px;display:grid;gap:8px}
+.challenge .goal{font-weight:700}
+.challenge .ok{color:var(--good);font-weight:700}
+
+/* Tests des ions */
+.tests{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+@media (max-width:640px){.tests{grid-template-columns:1fr;justify-items:center}}
+.tests svg{width:150px;height:auto}
+.tests .side{display:grid;gap:12px;min-width:0;width:100%}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 12px;font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.go{background:var(--ink);color:var(--paper);border:0;border-radius:8px;padding:11px 16px;font-weight:700;justify-self:start}
+.go:disabled{opacity:.5;cursor:default}
+.result{min-height:3.2em}
+#drop{transition:transform .7s cubic-bezier(.5,0,1,1),opacity .2s}
+#ppt{transition:opacity 1.2s ease .5s}
+@media (prefers-reduced-motion:reduce){#drop,#ppt{transition:none}}
+
+/* Exercices */
+.exos{display:grid;gap:16px;counter-reset:exo}
+.exo{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;display:grid;gap:10px;min-width:0}
+.exo h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.lvl{font:600 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.exo ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details .corr{margin-top:10px;display:grid;gap:6px;padding:12px 14px;background:var(--paper);border-radius:8px}
+
+/* QCM */
+.qcm{display:grid;gap:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:8px}
+.q .qt{font-weight:700}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:6px}
+.q label:hover{background:var(--paper)}
+.q input{margin-top:.35em;accent-color:var(--accent)}
+.q .fb{font-size:.92rem}
+.q.right{border-color:var(--good)} .q.wrong{border-color:var(--bad)}
+.fb.r{color:var(--good)} .fb.w{color:var(--bad)}
+.score{font:800 1.3rem var(--f-display)}
+
+/* Brevet */
+.doc{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--paper);display:grid;gap:8px}
+.doc .lbl{font:600 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pts{font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.qlist{margin:0;padding-left:1.3em;display:grid;gap:8px}
+.qlist li::marker{font-weight:700}
+
+
+/* --- Avis : J'aime + commentaires --- */
+.avis{padding-block:40px;border-top:1px solid var(--line)}
+.avis .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:14px;max-width:640px}
+.avis h2{font-size:1.5rem}
+.avis .acts{display:flex;gap:10px;flex-wrap:wrap}
+.abtn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:700}
+.abtn svg{width:22px;height:22px}
+.abtn[aria-pressed="true"]{border-color:#d1495b;color:#d1495b}
+.abtn[aria-pressed="true"] .heart{fill:#d1495b}
+.cform{display:grid;gap:10px}
+.cform label{font-weight:700;font-size:.92rem}
+.cform input,.cform textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+.cform textarea{min-height:110px;resize:vertical}
+.cform .note{font-size:.85rem;color:var(--muted)}
+.amsg{font-weight:700;color:var(--good)}
+.amsg.err{color:var(--bad)}
+.fab{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;gap:10px}
+.fab button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.18);display:grid;place-items:center}
+.fab svg{width:24px;height:24px}
+.fab button[aria-pressed="true"]{color:#d1495b;border-color:#d1495b}
+.fab button[aria-pressed="true"] .heart{fill:#d1495b}
+footer .wrap{padding-bottom:84px}
+
+
+/* --- Dans la vie courante --- */
+.vc{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px;align-content:start;min-width:0}
+.vcard .tag{font:600 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.vcard svg{width:100%;max-width:300px;height:auto;justify-self:center;display:block}
+.vcard .btns{display:flex;flex-wrap:wrap;gap:8px}
+.vcard .go.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.vcard .read{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.vcard .big{font:800 2rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+.vc-move{transition:transform 1.2s cubic-bezier(.45,0,.25,1)}
+.vc-fade{transition:opacity .8s,fill .8s}
+.vc-bub{opacity:0}
+.on .vc-bub{animation:vcrise 1.5s linear infinite}
+@keyframes vcrise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-70px);opacity:0}}
+@keyframes vcrub{0%,100%{transform:translateX(0)}50%{transform:translateX(-62px)}}
+.rubbing{animation:vcrub .45s ease-in-out 3}
+.vc-scale{transform-box:fill-box;transform-origin:bottom;transition:transform 3s linear}
+.vc-liq{transition:fill 1s}
+.vc-warn{border-left:4px solid var(--bad);background:var(--paper);padding:12px 16px;border-radius:0 8px 8px 0}
+@media (prefers-reduced-motion:reduce){.vc-move,.vc-fade,.vc-scale,.vc-liq{transition:none}.on .vc-bub{animation:none;opacity:.7}.rubbing{animation:none}}
+
+
+.free{display:flex;gap:12px;align-items:flex-start;max-width:62ch;border:1px solid rgba(238,243,251,.28);border-radius:10px;padding:12px 16px;background:rgba(127,211,240,.08)}
+.free svg{width:22px;height:22px;flex:none;margin-top:2px}
+.free p{margin:0;font-size:.95rem}
+
+footer{background:var(--hero);color:var(--hero-ink)}
+footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem}
+footer span{opacity:.75}
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <div class="tile" aria-hidden="true"><span class="z">3e</span><span class="s">Lb</span><span class="n">brevet</span></div>
+      <div>
+        <div class="brand-name">Le Labo du Brevet</div>
+        <div class="brand-sub">Cours, animations et exercices de physique-chimie · Prof M. Elamdouni</div>
+      </div>
+    </div>
+    <h1>Atomes <em>et</em> ions</h1>
+    <p class="lede">Ce qu'il y a dans la matière, comment un atome devient un ion, et comment repérer les ions dans une solution. Construis tes propres atomes, fais les tests au labo, puis entraîne-toi pour le brevet.</p>
+    <div class="free"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#7fd3f0"/></svg><p><strong>Ce site est entièrement gratuit.</strong> Les cours, les animations, les exercices et les sujets type brevet sont en accès libre, sans inscription. Je l'ai créé pour aider mes élèves et leur transmettre un bon savoir scientifique. M. Elamdouni</p></div>
+    <ul class="chapters" aria-label="Chapitres de 3e">
+      <li class="on">Atomes et ions</li>
+      <li><a href="acides-bases.html">Acides et bases</a></li>
+      <li><a href="transformations-chimiques.html">Transformations chimiques</a></li>
+      <li>Gravitation et poids · bientôt</li>
+      <li>Énergie et puissance · bientôt</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap">
+    <a href="#cours">Résumé de cours</a>
+    <a href="#atome">Construis un atome</a>
+    <a href="#tests">Tests des ions</a>
+    <a href="#vie">Vie courante</a>
+    <a href="#qcm">QCM</a>
+    <a href="#exercices">Exercices</a>
+    <a href="#brevet">Type brevet</a>
+  </div>
+</nav>
+
+<main>
+<!-- COURS -->
+<section id="cours"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Résumé de cours</div>
+    <h2>L'essentiel à retenir</h2>
+    <p>Tout ce qu'il faut savoir sur ce chapitre, en une page.</p>
+  </div>
+  <div class="course">
+    <div class="grid2">
+      <div class="block">
+        <h3>1. La structure de l'atome</h3>
+        <p>Un atome est formé :</p>
+        <ul>
+          <li>d'un <strong>noyau</strong> central, qui contient des <strong>protons</strong> (charge +) et des <strong>neutrons</strong> (neutres) ;</li>
+          <li>d'<strong>électrons</strong> (charge −) en mouvement autour du noyau.</li>
+        </ul>
+        <p>Le nombre de protons s'appelle le <strong>numéro atomique Z</strong>. C'est lui qui définit l'élément : 6 protons, c'est toujours du carbone.</p>
+      </div>
+      <div class="block">
+        <h3>2. Un atome est électriquement neutre</h3>
+        <p>Dans un atome, il y a <strong>autant d'électrons que de protons</strong>. Les charges + et − se compensent.</p>
+        <p class="key">Atome : nombre d'électrons = nombre de protons = Z</p>
+        <p>Exemple : l'atome de sodium Na (Z = 11) a 11 protons et 11 électrons.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>3. Les particules en chiffres</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Particule</th><th>Où ?</th><th>Charge</th><th>Masse</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dot" style="background:var(--proton)"></span>Proton</td><td>Noyau</td><td class="mono">+e</td><td class="mono">1,67 × 10<sup>−27</sup> kg</td></tr>
+          <tr><td><span class="dot" style="background:var(--neutron)"></span>Neutron</td><td>Noyau</td><td class="mono">0</td><td class="mono">1,67 × 10<sup>−27</sup> kg</td></tr>
+          <tr><td><span class="dot" style="background:var(--electron)"></span>Électron</td><td>Autour</td><td class="mono">−e</td><td class="mono">9,1 × 10<sup>−31</sup> kg</td></tr>
+        </tbody>
+      </table></div>
+      <p>La charge élémentaire vaut <span class="mono">e = 1,6 × 10<sup>−19</sup> C</span> (coulomb). Un électron est environ 1 800 fois plus léger qu'un proton : <strong>presque toute la masse de l'atome est dans le noyau</strong>.</p>
+      <p>Taille : un atome mesure environ <span class="mono">10<sup>−10</sup> m</span>, son noyau environ <span class="mono">10<sup>−15</sup> m</span>, soit <strong>100 000 fois plus petit</strong>. Entre le noyau et les électrons, il y a du vide : on dit que la matière a une structure <strong>lacunaire</strong>.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="block">
+        <h3>4. Les ions</h3>
+        <p>Un <strong>ion</strong> est un atome (ou un groupe d'atomes) qui a <strong>gagné ou perdu un ou plusieurs électrons</strong>. Le noyau ne change jamais.</p>
+        <ul>
+          <li>Perte d'électrons → <strong>ion positif (cation)</strong> : Na<sup>+</sup>, Cu<sup>2+</sup>, Fe<sup>3+</sup></li>
+          <li>Gain d'électrons → <strong>ion négatif (anion)</strong> : Cl<sup>−</sup>, O<sup>2−</sup></li>
+        </ul>
+        <p class="key">Cu<sup>2+</sup> : l'atome de cuivre a perdu 2 électrons (29 protons, 27 électrons).</p>
+      </div>
+      <div class="block">
+        <h3>5. Les solutions ioniques</h3>
+        <ul>
+          <li>Une solution ionique contient des cations et des anions. Elle est <strong>électriquement neutre</strong> : autant de charges + que de charges −.</li>
+          <li>Exemple : le chlorure de cuivre CuCl<sub>2</sub> contient un ion Cu<sup>2+</sup> pour deux ions Cl<sup>−</sup>.</li>
+          <li>Le courant électrique est dû au déplacement des <strong>électrons</strong> dans les métaux, et des <strong>ions</strong> dans les solutions.</li>
+          <li>Le <strong>pH</strong> indique si une solution est acide (pH &lt; 7, plus d'ions H<sup>+</sup>) ou basique (pH &gt; 7, plus d'ions HO<sup>−</sup>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>6. Identifier un ion : les tests</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Ion recherché</th><th>Réactif</th><th>Résultat si l'ion est présent</th></tr></thead>
+        <tbody>
+          <tr><td>Cuivre Cu<sup>2+</sup></td><td>Soude (hydroxyde de sodium)</td><td>Précipité <strong>bleu</strong></td></tr>
+          <tr><td>Fer II Fe<sup>2+</sup></td><td>Soude</td><td>Précipité <strong>vert</strong></td></tr>
+          <tr><td>Fer III Fe<sup>3+</sup></td><td>Soude</td><td>Précipité <strong>orange-rouille</strong></td></tr>
+          <tr><td>Zinc Zn<sup>2+</sup></td><td>Soude</td><td>Précipité <strong>blanc</strong></td></tr>
+          <tr><td>Chlorure Cl<sup>−</sup></td><td>Nitrate d'argent</td><td>Précipité <strong>blanc qui noircit à la lumière</strong></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ANIMATION ATOME -->
+<section id="atome"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Animation interactive</div>
+    <h2>Construis un atome… ou un ion</h2>
+    <p>Ajoute ou retire des protons, des neutrons et des électrons. Observe ce qui change : l'élément, la charge, et le passage d'atome à ion.</p>
+  </div>
+  <div class="lab">
+    <div class="stage">
+      <canvas id="cv" aria-label="Modèle de l'atome construit" role="img"></canvas>
+      <p class="caption">Modèle simplifié, pas à l'échelle : en réalité le noyau est 100 000 fois plus petit que l'atome.</p>
+    </div>
+    <div class="panel">
+      <div class="readout">
+        <span class="notation" id="notation">Na</span>
+        <span class="status atom" id="status">Atome neutre</span>
+      </div>
+      <div class="elname" id="elname">Sodium · Z = 11</div>
+      <div class="ctrls">
+        <div class="ctrl"><label><span class="dot" style="background:var(--proton)"></span>Protons</label>
+          <button class="step" data-k="p" data-d="-1" aria-label="Retirer un proton">−</button><span class="val" id="vp">11</span><button class="step" data-k="p" data-d="1" aria-label="Ajouter un proton">+</button></div>
+        <div class="ctrl"><label><span class="dot" style="background:var(--neutron)"></span>Neutrons</label>
+          <button class="step" data-k="n" data-d="-1" aria-label="Retirer un neutron">−</button><span class="val" id="vn">12</span><button class="step" data-k="n" data-d="1" aria-label="Ajouter un neutron">+</button></div>
+        <div class="ctrl"><label><span class="dot" style="background:var(--electron)"></span>Électrons</label>
+          <button class="step" data-k="e" data-d="-1" aria-label="Retirer un électron">−</button><span class="val" id="ve">11</span><button class="step" data-k="e" data-d="1" aria-label="Ajouter un électron">+</button></div>
+      </div>
+      <dl class="facts">
+        <dt>Charge du noyau</dt><dd id="fq">+11e</dd>
+        <dt>Charge totale</dt><dd id="ft">0</dd>
+      </dl>
+      <p class="explain" id="explain"></p>
+      <div class="chips" aria-label="Exemples">
+        <button class="chip" data-pre="11,12,11">Atome Na</button>
+        <button class="chip" data-pre="11,12,10">Ion Na⁺</button>
+        <button class="chip" data-pre="17,18,18">Ion Cl⁻</button>
+        <button class="chip" data-pre="12,12,10">Ion Mg²⁺</button>
+        <button class="chip" data-pre="8,8,10">Ion O²⁻</button>
+      </div>
+      <div class="challenge">
+        <div class="eyebrow" style="margin:0">Défi</div>
+        <div class="goal" id="goal"></div>
+        <div id="gstate" class="caption">Construis-le avec les boutons ci-dessus.</div>
+        <button class="chip" id="nextgoal" style="justify-self:start">Défi suivant</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- TESTS IONS -->
+<section id="tests"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Expérience virtuelle</div>
+    <h2>Au labo : les tests d'identification</h2>
+    <p>Choisis la solution dans le tube, puis verse quelques gouttes du bon réactif. Observe la couleur du précipité.</p>
+  </div>
+  <div class="tests">
+    <svg viewBox="0 0 120 300" role="img" aria-label="Tube à essai">
+      <defs><clipPath id="tclip"><path d="M30 40 V250 a30 30 0 0 0 60 0 V40 Z"/></clipPath></defs>
+      <g id="pipette">
+        <rect x="52" y="0" width="16" height="20" rx="4" fill="var(--neutron)"/>
+        <path d="M55 20 h10 l-3 14 h-4 Z" fill="var(--neutron)"/>
+      </g>
+      <circle id="drop" cx="60" cy="40" r="4" fill="var(--muted)" opacity="0"/>
+      <g clip-path="url(#tclip)">
+        <rect id="liquid" x="25" y="150" width="70" height="140" fill="#9fd3f4" opacity=".55"/>
+        <g id="ppt" opacity="0">
+          <ellipse cx="60" cy="262" rx="30" ry="22"/>
+          <circle cx="44" cy="244" r="7"/><circle cx="72" cy="240" r="8"/><circle cx="58" cy="230" r="6"/><circle cx="50" cy="214" r="4"/><circle cx="68" cy="218" r="5"/><circle cx="62" cy="200" r="3"/>
+        </g>
+      </g>
+      <path d="M30 40 V250 a30 30 0 0 0 60 0 V40" fill="none" stroke="var(--ink)" stroke-width="3"/>
+      <path d="M24 40 H96" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div class="side">
+      <div><strong>Solution dans le tube</strong></div>
+      <div class="seg" id="ionsel" role="group" aria-label="Solution"></div>
+      <div><strong>Réactif</strong></div>
+      <div class="seg" id="reasel" role="group" aria-label="Réactif">
+        <button data-r="soude" aria-pressed="true">Soude</button>
+        <button data-r="argent" aria-pressed="false">Nitrate d'argent</button>
+      </div>
+      <button class="go" id="pour">Verser quelques gouttes</button>
+      <p class="result" id="result">Le tube contient une solution de sulfate de cuivre (ions Cu<sup>2+</sup>).</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- QCM -->
+
+<section id="vie"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Dans la vie courante</div>
+    <h2>Les atomes et les ions autour de toi</h2>
+    <p>Les ions ne restent pas dans les livres : ils font marcher ton téléphone, ils sont dans ta boisson et même dans tes cheveux. Lance chaque animation pour voir ce qui se passe.</p>
+  </div>
+  <div class="vc">
+    <article class="vcard">
+      <span class="tag">Exemple 1</span>
+      <h3>La batterie de ton téléphone</h3>
+      <svg viewBox="0 0 300 190" role="img" aria-label="Batterie lithium-ion avec des ions lithium qui se déplacent">
+        <path id="b1wire" d="M60 50 V18 H240 V50" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+        <rect x="128" y="6" width="44" height="24" rx="5" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>
+        <rect id="b1screen" x="133" y="10" width="34" height="16" rx="2" fill="var(--line)" class="vc-fade"/>
+        <rect x="20" y="50" width="260" height="120" rx="12" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+        <rect x="30" y="58" width="62" height="104" rx="6" fill="var(--neutron)" opacity=".35"/>
+        <rect x="208" y="58" width="62" height="104" rx="6" fill="#c47a3a" opacity=".35"/>
+        <text x="61" y="184" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--muted)">Graphite (−)</text>
+        <text x="239" y="184" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--muted)">Oxyde (+)</text>
+        <g id="b1ions"></g>
+        <g id="b1el"></g>
+      </svg>
+      <div class="read"><span class="big" id="b1lvl">100 %</span><span class="caption" id="b1state">Batterie chargée</span></div>
+      <p class="explain" id="b1x">Batterie chargée : les ions lithium Li<sup>+</sup> sont rangés côté graphite.</p>
+      <div class="btns"><button class="go" id="b1use">Utiliser le téléphone</button><button class="go alt" id="b1charge">Recharger</button></div>
+      <details><summary>Le lien avec le cours</summary><div class="corr">
+        <p>Un atome de lithium Li (Z = 3) perd facilement <strong>un électron</strong> : il devient l'ion <strong>Li<sup>+</sup></strong>.</p>
+        <p>Quand tu utilises ton téléphone, les ions Li<sup>+</sup> traversent la batterie, pendant que les <strong>électrons</strong> passent par le circuit du téléphone : c'est le courant électrique. Quand tu recharges, le chargeur les renvoie de l'autre côté.</p>
+      </div></details>
+    </article>
+
+    <article class="vcard">
+      <span class="tag">Exemple 2</span>
+      <h3>Le sel dans l'eau et ta boisson de sport</h3>
+      <svg viewBox="0 0 300 210" role="img" aria-label="Cristal de sel qui se dissout dans l'eau et lampe qui s'allume">
+        <path d="M120 40 V14 H180 V40" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <circle id="s2lamp" cx="150" cy="14" r="11" fill="var(--line)" stroke="var(--ink)" stroke-width="2" class="vc-fade"/>
+        <path d="M120 40 V110 M180 40 V110" stroke="var(--muted)" stroke-width="5" stroke-linecap="round"/>
+        <rect x="50" y="90" width="200" height="105" fill="#9fd3f4" opacity=".35" rx="4"/>
+        <path d="M45 60 V190 a10 10 0 0 0 10 10 H245 a10 10 0 0 0 10 -10 V60" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+        <g id="s2ions"></g>
+      </svg>
+      <div class="legend" style="display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;color:var(--muted)">
+        <span><span class="dot" style="background:#7c5cc4"></span>Ion sodium Na<sup>+</sup></span>
+        <span><span class="dot" style="background:#3f8a3a"></span>Ion chlorure Cl<sup>−</sup></span>
+      </div>
+      <p class="explain" id="s2x">Un grain de sel (chlorure de sodium) au fond de l'eau pure. La lampe est éteinte : l'eau pure conduit très mal le courant.</p>
+      <div class="btns"><button class="go" id="s2go">Remuer pour dissoudre</button><button class="go alt" id="s2res">Recommencer</button></div>
+      <details><summary>Le lien avec le cours</summary><div class="corr">
+        <p>Le sel de cuisine est fait d'<strong>ions</strong> Na<sup>+</sup> et Cl<sup>−</sup>, rangés en cristal. Dans l'eau, ils se séparent et se déplacent : l'eau salée <strong>conduit le courant</strong>.</p>
+        <p>Ta sueur contient aussi des ions Na<sup>+</sup> et Cl<sup>−</sup>. C'est pour ça que les boissons de sport contiennent des « électrolytes » : des ions qui remplacent ceux perdus en transpirant.</p>
+      </div></details>
+    </article>
+
+    <article class="vcard">
+      <span class="tag">Exemple 3</span>
+      <h3>Le ballon qui attire les cheveux</h3>
+      <svg viewBox="0 0 300 200" role="img" aria-label="Ballon frotté sur des cheveux qui attire les cheveux">
+        <circle cx="80" cy="140" r="44" fill="#e8c39e" stroke="var(--atStroke, #5a6680)" stroke-width="1.5"/>
+        <g id="c3hair"></g>
+        <g id="c3plus" class="vc-fade" opacity="0" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="16" fill="var(--proton)"><text x="60" y="150">+</text><text x="84" y="166">+</text><text x="96" y="140">+</text></g>
+        <g id="c3balloon">
+          <ellipse cx="225" cy="78" rx="38" ry="48" fill="#d1495b"/>
+          <path d="M225 126 l-5 8 h10z" fill="#d1495b"/>
+          <path d="M225 134 q-8 20 4 40" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+          <g id="c3minus" class="vc-fade" opacity="0" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="18" fill="#fff"><text x="205" y="75">−</text><text x="228" y="62">−</text><text x="230" y="96">−</text></g>
+        </g>
+        <g id="c3el"></g>
+      </svg>
+      <p class="explain" id="c3x">Un ballon et des cheveux, tous les deux électriquement neutres.</p>
+      <div class="btns"><button class="go" id="c3go">Frotter le ballon sur les cheveux</button><button class="go alt" id="c3res">Recommencer</button></div>
+      <details><summary>Le lien avec le cours</summary><div class="corr">
+        <p>En frottant, des <strong>électrons</strong> passent des cheveux au ballon. Les noyaux, eux, ne bougent pas.</p>
+        <p>Le ballon a gagné des électrons : il devient <strong>négatif</strong>. Les cheveux en ont perdu : ils deviennent <strong>positifs</strong>, comme un atome qui devient un ion positif. Les charges opposées s'attirent : les cheveux se dressent vers le ballon.</p>
+      </div></details>
+    </article>
+  </div>
+</div></section>
+
+<script>
+(function(){
+var NS="http://www.w3.org/2000/svg",$=function(i){return document.getElementById(i)};
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function tween(ms,f,done){if(reduce){f(1);done&&done();return}var s=performance.now();(function st(n){var k=Math.min(1,(n-s)/ms);f(k);if(k<1)requestAnimationFrame(st);else done&&done()})(s)}
+/* --- Batterie --- */
+var ions=$("b1ions"),L=[[48,80],[74,80],[48,110],[74,110],[48,140],[74,140]],R=[[226,80],[252,80],[226,110],[252,110],[226,140],[252,140]];
+var IG=L.map(function(p,i){var g=el("g",{"class":"vc-move"},ions);g.style.transitionDelay=(i*0.08)+"s";el("circle",{r:11,fill:"var(--proton)"},g);var t=el("text",{"text-anchor":"middle",y:4,"font-size":"9","font-weight":"700",fill:"#fff","font-family":"JetBrains Mono, monospace"},g);t.textContent="Li+";return g});
+function placeIons(P){IG.forEach(function(g,i){g.style.transform="translate("+P[i][0]+"px,"+P[i][1]+"px)"})}
+placeIons(L);
+var W=[[60,50],[60,18],[240,18],[240,50]];
+function along(P,k){var segs=[],tot=0;for(var i=1;i<P.length;i++){var d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);segs.push(d);tot+=d}var x=k*tot;for(i=0;i<segs.length;i++){if(x<=segs[i]){var r=segs[i]?x/segs[i]:0;return[P[i][0]+(P[i+1][0]-P[i][0])*r,P[i][1]+(P[i+1][1]-P[i][1])*r]}x-=segs[i]}return P[P.length-1]}
+var ED=[0,1,2,3].map(function(){return el("circle",{r:4.5,fill:"var(--electron)",opacity:0},$("b1el"))});
+var lvl=100,busy=false;
+function run(use){
+  if(busy)return;if(use&&lvl<=20)return;if(!use&&lvl>=100)return;busy=true;
+  var path=use?W:W.slice().reverse(),from=lvl,to=use?20:100;
+  placeIons(use?R:L);$("b1screen").setAttribute("fill",use?"#7fd3f0":"var(--line)");
+  $("b1state").textContent=use?"Le téléphone fonctionne…":"En charge…";
+  ED.forEach(function(c){c.setAttribute("opacity",1)});
+  tween(2200,function(k){lvl=Math.round(from+(to-from)*k);$("b1lvl").textContent=lvl+" %";ED.forEach(function(c,i){var q=(k*3+i/4)%1,p=along(path,q);c.setAttribute("cx",p[0]);c.setAttribute("cy",p[1])})},function(){
+    ED.forEach(function(c){c.setAttribute("opacity",0)});busy=false;
+    $("b1state").textContent=use?"Batterie presque vide":"Batterie chargée";
+    $("b1screen").setAttribute("fill","var(--line)");
+    $("b1x").innerHTML=use?"Pendant l'utilisation, les ions Li<sup>+</sup> ont traversé la batterie vers l'oxyde, et les électrons sont passés par le téléphone : ce sont eux qui l'ont fait fonctionner.":"Le chargeur a forcé les électrons et les ions Li<sup>+</sup> à revenir côté graphite. La batterie est prête.";
+  });
+}
+$("b1use").onclick=function(){run(true)};$("b1charge").onclick=function(){run(false)};
+/* --- Sel --- */
+var sg=$("s2ions"),S=[];
+function buildSalt(){sg.innerHTML="";S=[];for(var r=0;r<3;r++)for(var c=0;c<4;c++){var na=(r+c)%2===0,g=el("g",{"class":"vc-move"},sg);el("circle",{r:na?6:8.5,fill:na?"#7c5cc4":"#3f8a3a",stroke:"var(--card)","stroke-width":1},g);g.style.transitionDelay=(Math.random()*0.6).toFixed(2)+"s";g._h=[128+c*15,154+r*15];g.style.transform="translate("+g._h[0]+"px,"+g._h[1]+"px)";S.push(g)}}
+buildSalt();
+$("s2go").onclick=function(){S.forEach(function(g){var x=62+Math.random()*176,y=100+Math.random()*88;if(x>112&&x<128)x-=20;if(x>172&&x<188)x+=20;g.style.transform="translate("+x.toFixed(1)+"px,"+y.toFixed(1)+"px)"});
+  setTimeout(function(){$("s2lamp").setAttribute("fill","#f2c230");$("s2x").innerHTML="Le cristal s'est dispersé en ions Na<sup>+</sup> et Cl<sup>−</sup> qui se déplacent librement : l'eau salée conduit le courant, la lampe s'allume."},reduce?0:1700);$("s2go").disabled=true};
+$("s2res").onclick=function(){$("s2lamp").setAttribute("fill","var(--line)");buildSalt();$("s2go").disabled=false;$("s2x").textContent="Un grain de sel (chlorure de sodium) au fond de l'eau pure. La lampe est éteinte : l'eau pure conduit très mal le courant."};
+/* --- Ballon --- */
+var hair=$("c3hair"),HS=[];
+[[52,108,-30],[64,99,-18],[77,96,-6],[90,97,6],[103,102,18],[112,112,30]].forEach(function(h){var p=el("path",{d:"M"+h[0]+" "+h[1]+" q"+(h[2]*0.3)+" -14 "+(h[2]*0.5)+" -26",fill:"none",stroke:"#5b3a1e","stroke-width":3,"stroke-linecap":"round","class":"vc-move"},hair);p.style.transformOrigin=h[0]+"px "+h[1]+"px";p._b=h;HS.push(p)});
+var EL=HS.map(function(p){var b=p._b;return el("circle",{r:3.5,fill:"var(--electron)",cx:b[0]+b[2]*0.5,cy:b[1]-26},$("c3el"))});
+$("c3go").onclick=function(){var bl=$("c3balloon");$("c3go").disabled=true;$("c3x").textContent="On frotte…";bl.classList.remove("rubbing");void bl.getBoundingClientRect();if(!reduce)bl.classList.add("rubbing");
+  setTimeout(function(){EL.forEach(function(c,i){var x0=+c.getAttribute("cx"),y0=+c.getAttribute("cy"),x1=200+(i%3)*22,y1=60+Math.floor(i/3)*30;tween(900,function(k){c.setAttribute("cx",x0+(x1-x0)*k);c.setAttribute("cy",y0+(y1-y0)*k-Math.sin(k*Math.PI)*25)})});
+    setTimeout(function(){EL.forEach(function(c){c.setAttribute("opacity",0)});$("c3minus").setAttribute("opacity",1);$("c3plus").setAttribute("opacity",1);
+      HS.forEach(function(p){var a=70-p._b[2]*0.6;p.style.transform="rotate("+a+"deg)"});
+      $("c3x").innerHTML="Des électrons sont passés des cheveux au ballon. Le ballon est devenu <strong>négatif</strong>, les cheveux <strong>positifs</strong> : ils s'attirent et les cheveux se dressent vers le ballon."},reduce?0:1000)},reduce?0:1400)};
+$("c3res").onclick=function(){HS.forEach(function(p){p.style.transform=""});EL.forEach(function(c,i){var b=HS[i]._b;c.setAttribute("cx",b[0]+b[2]*0.5);c.setAttribute("cy",b[1]-26);c.setAttribute("opacity",1)});$("c3minus").setAttribute("opacity",0);$("c3plus").setAttribute("opacity",0);$("c3go").disabled=false;$("c3x").textContent="Un ballon et des cheveux, tous les deux électriquement neutres."};
+})();
+</script>
+
+<section id="qcm"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Auto-évaluation</div>
+    <h2>QCM : as-tu compris ?</h2>
+    <p>Six questions, une seule bonne réponse à chaque fois.</p>
+  </div>
+  <form class="qcm" id="qform"></form>
+</div></section>
+
+<!-- EXERCICES -->
+<section id="exercices"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Série d'exercices</div>
+    <h2>Je m'entraîne</h2>
+    <p>Du plus simple au plus difficile. Cherche d'abord, puis ouvre la correction.</p>
+  </div>
+  <div class="exos">
+    <article class="exo">
+      <h3>Exercice 1 · Compléter un tableau <span class="lvl">Facile</span></h3>
+      <p>Complète le tableau (les cases « ? » sont à trouver).</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Espèce</th><th>Protons</th><th>Électrons</th><th>Atome ou ion ?</th></tr></thead>
+        <tbody>
+          <tr><td>Atome de carbone C</td><td>6</td><td>?</td><td>?</td></tr>
+          <tr><td>Ion K<sup>+</sup></td><td>19</td><td>?</td><td>?</td></tr>
+          <tr><td>Ion F<sup>−</sup></td><td>9</td><td>?</td><td>?</td></tr>
+          <tr><td>Ion Zn<sup>2+</sup></td><td>30</td><td>?</td><td>?</td></tr>
+        </tbody>
+      </table></div>
+      <details><summary>Voir la correction</summary><div class="corr">
+        <p>C : 6 électrons, atome (autant d'électrons que de protons).</p>
+        <p>K<sup>+</sup> : 19 − 1 = <strong>18 électrons</strong>, ion positif (cation).</p>
+        <p>F<sup>−</sup> : 9 + 1 = <strong>10 électrons</strong>, ion négatif (anion).</p>
+        <p>Zn<sup>2+</sup> : 30 − 2 = <strong>28 électrons</strong>, ion positif (cation).</p>
+      </div></details>
+    </article>
+
+    <article class="exo">
+      <h3>Exercice 2 · L'atome d'aluminium <span class="lvl">Moyen</span></h3>
+      <p>L'atome d'aluminium a pour numéro atomique Z = 13. Son noyau contient 14 neutrons.</p>
+      <ol>
+        <li>Combien de protons contient le noyau ?</li>
+        <li>Combien d'électrons possède l'atome ? Justifie.</li>
+        <li>Calcule la charge électrique du noyau (e = 1,6 × 10<sup>−19</sup> C).</li>
+        <li>Pourquoi l'atome est-il électriquement neutre ?</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="corr">
+        <p>1. Z = 13 donc <strong>13 protons</strong>.</p>
+        <p>2. Un atome est neutre : il a autant d'électrons que de protons, soit <strong>13 électrons</strong>.</p>
+        <p>3. q = 13 × 1,6 × 10<sup>−19</sup> = <strong>2,08 × 10<sup>−18</sup> C</strong>.</p>
+        <p>4. La charge des 13 électrons (−2,08 × 10<sup>−18</sup> C) compense exactement celle du noyau.</p>
+      </div></details>
+    </article>
+
+    <article class="exo">
+      <h3>Exercice 3 · Former un ion <span class="lvl">Moyen</span></h3>
+      <ol>
+        <li>L'atome d'aluminium (Z = 13) perd 3 électrons. Écris la formule de l'ion obtenu et donne sa composition.</li>
+        <li>L'atome de soufre S (Z = 16) gagne 2 électrons. Écris la formule de l'ion obtenu.</li>
+        <li>Le noyau a-t-il changé dans ces deux cas ?</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="corr">
+        <p>1. <strong>Al<sup>3+</sup></strong> : 13 protons, 14 neutrons, 10 électrons. C'est un cation.</p>
+        <p>2. <strong>S<sup>2−</sup></strong> (ion sulfure) : 16 protons, 18 électrons. C'est un anion.</p>
+        <p>3. Non : lors de la formation d'un ion, seul le nombre d'électrons change. Le noyau reste identique.</p>
+      </div></details>
+    </article>
+
+    <article class="exo">
+      <h3>Exercice 4 · Le vide dans l'atome <span class="lvl">Moyen</span></h3>
+      <p>Le noyau d'un atome est environ 100 000 fois plus petit que l'atome. On représente le noyau par une bille de 1 cm de diamètre.</p>
+      <ol>
+        <li>Quel serait le diamètre de l'atome, en mètres puis en kilomètres ?</li>
+        <li>Que peut-on en conclure sur la structure de la matière ?</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="corr">
+        <p>1. 1 cm × 100 000 = 100 000 cm = 1 000 m = <strong>1 km</strong>.</p>
+        <p>2. L'atome est essentiellement constitué de vide : la matière a une structure <strong>lacunaire</strong>.</p>
+      </div></details>
+    </article>
+
+    <article class="exo">
+      <h3>Exercice 5 · Identifier une solution <span class="lvl">Difficile</span></h3>
+      <p>Léo dispose d'une solution bleue inconnue. Il réalise deux tests :</p>
+      <ul>
+        <li>Tube 1 + soude : il obtient un précipité bleu.</li>
+        <li>Tube 2 + nitrate d'argent : il obtient un précipité blanc qui noircit à la lumière.</li>
+      </ul>
+      <ol>
+        <li>Quels ions sont présents dans la solution ?</li>
+        <li>Donne le nom et la formule de cette solution.</li>
+        <li>Explique pourquoi il faut deux ions Cl<sup>−</sup> pour un ion Cu<sup>2+</sup>.</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="corr">
+        <p>1. Précipité bleu → ions cuivre <strong>Cu<sup>2+</sup></strong> ; précipité blanc qui noircit → ions chlorure <strong>Cl<sup>−</sup></strong>.</p>
+        <p>2. Solution de <strong>chlorure de cuivre</strong>, formule <strong>CuCl<sub>2</sub></strong>.</p>
+        <p>3. La solution est électriquement neutre : un ion Cu<sup>2+</sup> porte 2 charges +, il faut donc 2 ions Cl<sup>−</sup> (2 charges −) pour les compenser.</p>
+      </div></details>
+    </article>
+  </div>
+</div></section>
+
+<!-- BREVET -->
+<section id="brevet"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Sujet type brevet · 12 points</div>
+    <h2>Une eau minérale sous la loupe</h2>
+    <p>Exercice inédit dans l'esprit du brevet. Conditions réelles : 20 minutes, calculatrice autorisée.</p>
+  </div>
+  <div class="block" style="gap:16px">
+    <p>Sur l'étiquette d'une bouteille d'eau minérale de 1,5 L, Inès lit la composition suivante.</p>
+    <div class="doc">
+      <div class="lbl">Document · Composition moyenne en mg/L</div>
+      <div class="tbl"><table>
+        <tbody>
+          <tr><td>Calcium Ca<sup>2+</sup></td><td class="mono">80</td><td>Hydrogénocarbonates HCO<sub>3</sub><sup>−</sup></td><td class="mono">360</td></tr>
+          <tr><td>Magnésium Mg<sup>2+</sup></td><td class="mono">26</td><td>Sulfates SO<sub>4</sub><sup>2−</sup></td><td class="mono">14</td></tr>
+          <tr><td>Sodium Na<sup>+</sup></td><td class="mono">7</td><td>Chlorures Cl<sup>−</sup></td><td class="mono">12</td></tr>
+        </tbody>
+      </table></div>
+      <div class="mono" style="font-size:.85rem">pH = 7,4</div>
+    </div>
+    <ol class="qlist">
+      <li>Cite un cation et un anion présents dans cette eau. <span class="pts">(2 pts)</span></li>
+      <li>L'atome de magnésium a pour numéro atomique Z = 12. Donne la composition de l'ion Mg<sup>2+</sup> (protons et électrons) et explique comment il se forme à partir de l'atome. <span class="pts">(3 pts)</span></li>
+      <li>Inès veut prouver la présence des ions chlorure. Décris le test à réaliser et le résultat attendu. <span class="pts">(2 pts)</span></li>
+      <li>Cette eau est-elle acide, neutre ou basique ? Justifie. <span class="pts">(2 pts)</span></li>
+      <li>Calcule la masse de calcium contenue dans la bouteille entière. <span class="pts">(3 pts)</span></li>
+    </ol>
+    <details><summary>Voir la correction et le barème</summary><div class="corr">
+      <p><strong>1.</strong> Cation : Ca<sup>2+</sup>, Mg<sup>2+</sup> ou Na<sup>+</sup>. Anion : HCO<sub>3</sub><sup>−</sup>, SO<sub>4</sub><sup>2−</sup> ou Cl<sup>−</sup>. (1 pt chacun)</p>
+      <p><strong>2.</strong> 12 protons (1 pt) et 12 − 2 = 10 électrons (1 pt). L'atome de magnésium a perdu 2 électrons ; son noyau n'a pas changé (1 pt).</p>
+      <p><strong>3.</strong> On ajoute quelques gouttes de nitrate d'argent (1 pt). Il se forme un précipité blanc qui noircit à la lumière (1 pt).</p>
+      <p><strong>4.</strong> pH = 7,4 &gt; 7 (1 pt) : l'eau est très légèrement <strong>basique</strong> (1 pt).</p>
+      <p><strong>5.</strong> 80 mg dans 1 L, donc dans 1,5 L : m = 80 × 1,5 = <strong>120 mg</strong> (1 pt formule, 1 pt calcul, 1 pt unité).</p>
+    </div></details>
+  </div>
+</div></section>
+</main>
+
+
+<section class="avis" id="avis"><div class="wrap">
+  <div class="box">
+    <div class="eyebrow" style="margin:0">Ton avis</div>
+    <h2>Ce chapitre t'a aidé ?</h2>
+    <div class="acts">
+      <button type="button" class="abtn" id="likeBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="heart" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="likeTxt">J'aime</span></button>
+    </div>
+    <form class="cform" name="commentaire" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="cform">
+      <input type="hidden" name="form-name" value="commentaire">
+      <input type="hidden" name="page" value="Atomes et ions">
+      <p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
+      <label for="cprenom">Ton prénom (facultatif)</label>
+      <input id="cprenom" name="prenom" maxlength="40" autocomplete="off">
+      <label for="cmsg">Ton commentaire ou ta question</label>
+      <textarea id="cmsg" name="message" maxlength="800" required></textarea>
+      <p class="note">Ton message est envoyé au professeur, il n'est pas publié sur le site. N'écris ni ton nom complet, ni ton adresse, ni ton numéro.</p>
+      <button class="go" type="submit" style="justify-self:start">Envoyer</button>
+      <p class="amsg" id="cstate" role="status"></p>
+    </form>
+  </div>
+  <form name="jaime" method="POST" data-netlify="true" hidden><input type="hidden" name="form-name" value="jaime"><input type="hidden" name="page" value="Atomes et ions"></form>
+</div></section>
+<div class="fab" aria-label="Réagir">
+  <button type="button" id="fabLike" aria-pressed="false" aria-label="J'aime ce chapitre"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="heart" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+  <button type="button" id="fabCom" aria-label="Laisser un commentaire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+</div>
+
+<footer><div class="wrap">
+  <strong>Le Labo du Brevet</strong>
+  <span>© 2026 M. Elamdouni · Professeur de physique-chimie · Collège</span>
+</div></footer>
+
+<script>
+(function(){
+/* ---------- Données ---------- */
+const EL=[null,["H","Hydrogène",0],["He","Hélium",2],["Li","Lithium",4],["Be","Béryllium",5],["B","Bore",6],["C","Carbone",6],["N","Azote",7],["O","Oxygène",8],["F","Fluor",10],["Ne","Néon",10],["Na","Sodium",12],["Mg","Magnésium",12],["Al","Aluminium",14],["Si","Silicium",14],["P","Phosphore",16],["S","Soufre",16],["Cl","Chlore",18],["Ar","Argon",22],["K","Potassium",20],["Ca","Calcium",20],["Sc","Scandium",24],["Ti","Titane",26],["V","Vanadium",28],["Cr","Chrome",28],["Mn","Manganèse",30],["Fe","Fer",30],["Co","Cobalt",32],["Ni","Nickel",30],["Cu","Cuivre",34],["Zn","Zinc",34]];
+const LIM={p:[1,30],n:[0,40],e:[0,36]};
+const st={p:11,n:12,e:11};
+const $=id=>document.getElementById(id);
+const sup=q=>{if(q===0)return"";const a=Math.abs(q);return"<sup>"+(a>1?a:"")+(q>0?"+":"−")+"</sup>"};
+
+/* ---------- Défis ---------- */
+const GOALS=[["l'atome de lithium",3,3],["l'ion Na⁺",11,10],["l'ion Cl⁻",17,18],["l'ion O²⁻",8,10],["l'ion Mg²⁺",12,10],["l'ion Al³⁺",13,10],["l'ion Cu²⁺",29,27],["l'ion Fe³⁺",26,23]];
+let gi=0;
+function showGoal(){$("goal").textContent="Construis "+GOALS[gi][0]+".";check()}
+function check(){const g=GOALS[gi];const ok=st.p===g[1]&&st.e===g[2];$("gstate").innerHTML=ok?'<span class="ok">Bravo, c\'est réussi !</span>':"Construis-le avec les boutons ci-dessus.";}
+$("nextgoal").onclick=()=>{gi=(gi+1)%GOALS.length;showGoal()};
+
+/* ---------- Mise à jour de l'affichage ---------- */
+function update(){
+  $("vp").textContent=st.p;$("vn").textContent=st.n;$("ve").textContent=st.e;
+  const el=EL[st.p],q=st.p-st.e;
+  $("notation").innerHTML=el[0]+sup(q);
+  $("elname").textContent=el[1]+" · Z = "+st.p+" · "+(st.p+st.n)+" nucléons";
+  const s=$("status");
+  if(q===0){s.textContent="Atome neutre";s.className="status atom"}
+  else if(q>0){s.textContent="Ion positif (cation)";s.className="status cation"}
+  else{s.textContent="Ion négatif (anion)";s.className="status anion"}
+  $("fq").textContent="+"+st.p+"e";
+  $("ft").textContent=q===0?"0":(q>0?"+":"−")+Math.abs(q)+"e";
+  let x;
+  if(q===0)x="Autant d'électrons que de protons ("+st.p+") : les charges se compensent, c'est un atome.";
+  else if(q>0)x="L'atome de "+el[1].toLowerCase()+" a perdu "+q+" électron"+(q>1?"s":"")+". Il y a plus de charges + que de charges − : c'est un ion positif.";
+  else x="L'atome de "+el[1].toLowerCase()+" a gagné "+(-q)+" électron"+(-q>1?"s":"")+". Il y a plus de charges − que de charges + : c'est un ion négatif.";
+  $("explain").textContent=x;
+  check();
+}
+document.querySelectorAll(".step").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.k,v=st[k]+ +b.dataset.d;
+  if(v<LIM[k][0]||v>LIM[k][1])return;
+  st[k]=v;
+  if(k==="p")st.n=Math.max(0,Math.min(40,st.n)); // le nombre de neutrons reste libre
+  update();
+});
+document.querySelectorAll("[data-pre]").forEach(b=>b.onclick=()=>{const [p,n,e]=b.dataset.pre.split(",").map(Number);Object.assign(st,{p,n,e});update()});
+
+/* ---------- Dessin de l'atome ---------- */
+const cv=$("cv"),cx=cv.getContext("2d");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W=0,H=0,colors={};
+function readColors(){const cs=getComputedStyle(document.documentElement);["proton","neutron","electron","line","ink","muted","card"].forEach(k=>colors[k]=cs.getPropertyValue("--"+k).trim())}
+function size(){const r=cv.parentElement.getBoundingClientRect();W=Math.max(260,r.width-28);H=Math.min(W,420);const d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;cv.style.height=H+"px";cx.setTransform(d,0,0,d,0,0)}
+function ball(x,y,r,c){cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=c;cx.fill();cx.strokeStyle="rgba(0,0,0,.18)";cx.lineWidth=1;cx.stroke()}
+function draw(t){
+  cx.clearRect(0,0,W,H);
+  const ox=W/2,oy=H/2,total=st.p+st.n;
+  const pr=Math.max(4,Math.min(8,40/Math.sqrt(total+1)));
+  const nucR=pr*Math.sqrt(total)*1.05+pr;
+  // couches électroniques
+  const caps=[2,8,8,18];let rem=st.e;const shells=[];
+  for(let i=0;i<caps.length&&rem>0;i++){const k=Math.min(rem,caps[i]);shells.push(k);rem-=k}
+  if(rem>0)shells[shells.length-1]+=rem;
+  const maxR=Math.min(W,H)/2-14,nS=Math.max(shells.length,1);
+  const r0=nucR+22,gap=nS>1?(maxR-r0)/(nS-1):0;
+  for(let i=0;i<nS;i++){const R=r0+gap*i;cx.beginPath();cx.arc(ox,oy,R,0,7);cx.strokeStyle=colors.line;cx.setLineDash([4,5]);cx.lineWidth=1.2;cx.stroke();cx.setLineDash([])}
+  // noyau : spirale de tournesol, protons et neutrons mélangés
+  const order=[];let a=st.p,b=st.n;while(a||b){if(a&&(a/(st.p||1))>=(b/(st.n||1))||!b){order.push(1);a--}else{order.push(0);b--}}
+  for(let i=order.length-1;i>=0;i--){const rr=pr*1.05*Math.sqrt(i),th=i*2.39996;ball(ox+rr*Math.cos(th),oy+rr*Math.sin(th),pr,order[i]?colors.proton:colors.neutron)}
+  // électrons
+  shells.forEach((k,i)=>{const R=r0+gap*i,sp=(reduce?0:t/1000)*(0.9-i*.15)*(i%2?-1:1);
+    for(let j=0;j<k;j++){const th=sp+j*2*Math.PI/k;ball(ox+R*Math.cos(th),oy+R*Math.sin(th),5,colors.electron)}});
+}
+function loop(t){draw(t||0);if(!reduce)requestAnimationFrame(loop)}
+readColors();size();
+addEventListener("resize",()=>{size();if(reduce)draw(0)});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{readColors();if(reduce)draw(0)});
+new MutationObserver(()=>{readColors();if(reduce)draw(0)}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+const _u=update;update=function(){_u();if(reduce)draw(0)};
+update();showGoal();loop();
+
+/* ---------- Tests des ions ---------- */
+const IONS={
+  cu:{lbl:"Cu²⁺",name:"sulfate de cuivre (ions Cu<sup>2+</sup>)",sol:"#8fcaf0",sop:.6,react:"soude",ppt:"#2b7bd6",res:"un précipité <strong>bleu</strong> : la solution contient des ions cuivre Cu<sup>2+</sup>."},
+  fe2:{lbl:"Fe²⁺",name:"sulfate de fer II (ions Fe<sup>2+</sup>)",sol:"#c7e6b4",sop:.55,react:"soude",ppt:"#3f8a3a",res:"un précipité <strong>vert</strong> : la solution contient des ions fer II Fe<sup>2+</sup>."},
+  fe3:{lbl:"Fe³⁺",name:"chlorure de fer III (ions Fe<sup>3+</sup>)",sol:"#f1c27a",sop:.55,react:"soude",ppt:"#b4561c",res:"un précipité <strong>orange-rouille</strong> : la solution contient des ions fer III Fe<sup>3+</sup>."},
+  zn:{lbl:"Zn²⁺",name:"sulfate de zinc (ions Zn<sup>2+</sup>)",sol:"#dfe7ef",sop:.35,react:"soude",ppt:"#f4f6f8",res:"un précipité <strong>blanc</strong> : la solution contient des ions zinc Zn<sup>2+</sup>."},
+  cl:{lbl:"Cl⁻",name:"eau salée (ions Na<sup>+</sup> et Cl<sup>−</sup>)",sol:"#dfe7ef",sop:.35,react:"argent",ppt:"#f4f6f8",res:"un précipité <strong>blanc qui noircit à la lumière</strong> : la solution contient des ions chlorure Cl<sup>−</sup>."}
+};
+let ion="cu",rea="soude",busy=false;
+const ionsel=$("ionsel");
+Object.entries(IONS).forEach(([k,v])=>{const b=document.createElement("button");b.type="button";b.textContent=v.lbl;b.dataset.i=k;b.setAttribute("aria-pressed",k===ion);ionsel.appendChild(b)});
+function resetTube(){const v=IONS[ion];$("liquid").setAttribute("fill",v.sol);$("liquid").setAttribute("opacity",v.sop);const p=$("ppt");p.style.transition="none";p.setAttribute("opacity",0);p.style.opacity=0;void p.getBoundingClientRect();p.style.transition="";$("result").innerHTML="Le tube contient une solution de "+v.name+".";}
+ionsel.onclick=e=>{const b=e.target.closest("button");if(!b||busy)return;ion=b.dataset.i;ionsel.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));resetTube()};
+$("reasel").onclick=e=>{const b=e.target.closest("button");if(!b||busy)return;rea=b.dataset.r;$("reasel").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));resetTube()};
+$("pour").onclick=()=>{
+  if(busy)return;busy=true;$("pour").disabled=true;resetTube();
+  const v=IONS[ion],d=$("drop"),p=$("ppt"),ok=v.react===rea;
+  d.style.transition="none";d.style.transform="translateY(0)";d.style.opacity=1;void d.getBoundingClientRect();d.style.transition="";
+  requestAnimationFrame(()=>{d.style.transform="translateY(110px)"});
+  setTimeout(()=>{
+    d.style.opacity=0;
+    if(ok){p.setAttribute("fill",v.ppt);p.style.opacity=1;$("result").innerHTML="On observe "+v.res}
+    else $("result").innerHTML="Rien ne se passe : ce réactif ne permet pas d'identifier cet ion. Essaie "+(rea==="soude"?"le nitrate d'argent":"la soude")+".";
+    setTimeout(()=>{busy=false;$("pour").disabled=false},reduce?0:1400);
+  },reduce?0:750);
+};
+resetTube();
+
+/* ---------- QCM ---------- */
+const Q=[
+ ["Où se trouvent les électrons ?",["Dans le noyau","Autour du noyau","Dans les protons"],1,"Les électrons sont en mouvement autour du noyau."],
+ ["Le numéro atomique Z d'un atome est :",["son nombre de neutrons","son nombre de protons","son nombre de nucléons"],1,"Z est le nombre de protons, il définit l'élément."],
+ ["L'ion Fe³⁺ est obtenu quand l'atome de fer :",["gagne 3 électrons","perd 3 protons","perd 3 électrons"],2,"Charge + : il a perdu des électrons. Le noyau ne change pas."],
+ ["L'ion Cl⁻ (Z = 17) possède :",["17 électrons","18 électrons","16 électrons"],1,"Charge − : un électron de plus, soit 17 + 1 = 18."],
+ ["Avec la soude, les ions Cu²⁺ donnent un précipité :",["bleu","vert","blanc"],0,"Cu²⁺ + soude → précipité bleu."],
+ ["Une solution de pH 3 est :",["basique","neutre","acide"],2,"pH inférieur à 7 : la solution est acide."]
+];
+const f=$("qform");
+f.innerHTML=Q.map((q,i)=>`<fieldset class="q" id="q${i}" style="margin:0"><legend class="qt" style="padding:0">${i+1}. ${q[0]}</legend>${q[1].map((o,j)=>`<label for="q${i}o${j}"><input type="radio" name="q${i}" id="q${i}o${j}" value="${j}"> ${o}</label>`).join("")}<p class="fb" id="fb${i}"></p></fieldset>`).join("")+`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="go" type="submit">Corriger</button><button class="chip" type="button" id="qreset">Recommencer</button><span class="score" id="score"></span></div>`;
+f.addEventListener("submit",e=>{e.preventDefault();let s=0;Q.forEach((q,i)=>{const c=f.querySelector(`input[name=q${i}]:checked`),box=$("q"+i),fb=$("fb"+i);const ok=c&&+c.value===q[2];if(ok)s++;box.className="q "+(ok?"right":"wrong");fb.className="fb "+(ok?"r":"w");fb.textContent=(ok?"Juste. ":c?"Faux. ":"Pas de réponse. ")+q[3]});$("score").textContent="Score : "+s+" / "+Q.length});
+$("qreset").onclick=()=>{f.reset();Q.forEach((q,i)=>{$("q"+i).className="q";$("fb"+i).textContent=""});$("score").textContent=""};
+})();
+</script>
+
+
+<script>
+(function(){
+var PAGE='Atomes et ions',KEY="like:"+PAGE,$=function(i){return document.getElementById(i)};
+function enc(o){return Object.keys(o).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(o[k])}).join("&")}
+function post(o){return fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:enc(o)})}
+var liked=false;try{liked=localStorage.getItem(KEY)==="1"}catch(e){}
+function show(){[$("likeBtn"),$("fabLike")].forEach(function(b){b.setAttribute("aria-pressed",liked)});$("likeTxt").textContent=liked?"Merci, tu aimes ce chapitre !":"J'aime"}
+function like(){if(liked)return;liked=true;try{localStorage.setItem(KEY,"1")}catch(e){}show();post({"form-name":"jaime",page:PAGE}).catch(function(){})}
+$("likeBtn").onclick=like;$("fabLike").onclick=like;
+$("fabCom").onclick=function(){$("avis").scrollIntoView({behavior:"smooth"});setTimeout(function(){$("cmsg").focus()},500)};
+$("cform").addEventListener("submit",function(e){e.preventDefault();var f=e.target,st=$("cstate");
+  if(!f.message.value.trim())return;
+  var d={"form-name":"commentaire",page:PAGE,prenom:f.prenom.value,message:f.message.value,"bot-field":f["bot-field"].value};
+  st.className="amsg";st.textContent="Envoi…";
+  post(d).then(function(r){if(!r.ok)throw 0;f.reset();st.textContent="Merci ! Ton message a bien été envoyé au professeur."}).catch(function(){st.className="amsg err";st.textContent="L'envoi n'a pas marché. Vérifie ta connexion et réessaie."})});
+show();
+})();
+</script>
+<script data-goatcounter="https://lelabodubrevet.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+</body>
+</html>

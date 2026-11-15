@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Le Labo du Brevet : transformations chimiques en 3e, équations de réaction à ajuster, combustion du méthane animée, conservation de la masse, QCM, exercices corrigés et sujet type brevet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transformations chimiques · Le Labo du Brevet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* Layout: carnet de labo — bande d'en-tête avec tuile "tableau périodique", sections empilées sur une colonne de lecture, laboratoires interactifs en panneaux pleine largeur */
+:root{
+  --paper:#f3f6fb; --card:#ffffff; --ink:#132039; --muted:#5a6680; --line:#dbe2ee;
+  --accent:#0d6f96; --accent-soft:#e1f0f6; --hero:#132039; --hero-ink:#eef3fb;
+  --proton:#d1495b; --neutron:#8b95a8; --electron:#2f64d6; --good:#1d8657; --bad:#c2410c;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0d1322; --card:#141c2f; --ink:#e6ecf7; --muted:#9ba7c0; --line:#253049;
+  --accent:#53b6dc; --accent-soft:#16304a; --hero:#0a1020; --hero-ink:#eef3fb;
+  --proton:#f07082; --neutron:#a5aec0; --electron:#7aa2ff; --good:#4cc38a; --bad:#fb8a52; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0d1322; --card:#141c2f; --ink:#e6ecf7; --muted:#9ba7c0; --line:#253049;
+  --accent:#53b6dc; --accent-soft:#16304a; --hero:#0a1020; --hero-ink:#eef3fb;
+  --proton:#f07082; --neutron:#a5aec0; --electron:#7aa2ff; --good:#4cc38a; --bad:#fb8a52; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hero)}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0}
+sup,sub{font-size:.7em;line-height:0}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* En-tête */
+header.hero{background:var(--hero);color:var(--hero-ink)}
+header.hero .wrap{padding-block:28px 34px;display:grid;gap:22px}
+.brand{display:flex;align-items:center;gap:14px}
+.tile{width:62px;height:62px;border:2px solid var(--hero-ink);border-radius:4px;display:grid;grid-template-rows:auto 1fr auto;padding:4px 6px;flex:none}
+.tile .z{font:600 .62rem var(--f-mono)}
+.tile .s{font:800 1.55rem/1 var(--f-display);align-self:center}
+.tile .n{font:400 .5rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;opacity:.8}
+.brand-name{font:800 1.5rem/1.1 var(--f-display)}
+.brand-sub{font-size:.9rem;opacity:.75}
+.hero h1{font-size:clamp(2.1rem,7vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:#7fd3f0}
+.hero .lede{max-width:60ch;opacity:.85}
+.chapters{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chapters li{font-size:.82rem;padding:5px 11px;border-radius:999px;border:1px solid rgba(238,243,251,.3);opacity:.6}
+.chapters li:has(a){opacity:1}
+.chapters a{color:inherit;text-decoration:none}
+.chapters a:hover{text-decoration:underline}
+.chapters li.on{opacity:1;background:#7fd3f0;color:#0a1020;border-color:#7fd3f0;font-weight:700}
+
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:700;font-size:.92rem;padding:12px 10px;border-bottom:3px solid transparent}
+nav.tabs a:hover{color:var(--ink);border-color:var(--line)}
+
+section{padding-block:48px}
+section+section{border-top:1px solid var(--line)}
+.eyebrow{font:600 .75rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.head{display:grid;gap:8px;margin-bottom:26px;max-width:65ch}
+.head p{color:var(--muted)}
+
+/* Cours */
+.course{display:grid;gap:18px}
+.block{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;display:grid;gap:10px;min-width:0}
+.block ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.key{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.dot{display:inline-block;width:.75em;height:.75em;border-radius:50%;vertical-align:-.05em;margin-right:6px}
+.mono{font-family:var(--f-mono);font-size:.92em}
+
+/* Laboratoire atome */
+.lab{background:var(--card);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:760px){.lab{grid-template-columns:1fr}}
+.stage{position:relative;border-right:1px solid var(--line);padding:14px;display:grid;gap:8px;min-width:0}
+@media (max-width:760px){.stage{border-right:0;border-bottom:1px solid var(--line)}}
+canvas{width:100%;display:block}
+.caption{font-size:.8rem;color:var(--muted)}
+.panel{padding:18px;display:grid;gap:16px;align-content:start;min-width:0}
+.readout{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.notation{font:800 2.6rem/1 var(--f-display)}
+.status{font-weight:700;padding:3px 10px;border-radius:999px;font-size:.85rem;border:1.5px solid currentColor}
+.status.atom{color:var(--good)} .status.cation{color:var(--proton)} .status.anion{color:var(--electron)}
+.elname{color:var(--muted);font-size:.95rem}
+.ctrls{display:grid;gap:8px}
+.ctrl{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:8px}
+.ctrl label{font-weight:700;display:flex;align-items:center}
+.step{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:1.3rem;line-height:1}
+.step:hover{border-color:var(--accent)}
+.val{min-width:2.4ch;text-align:center;font:600 1.2rem var(--f-mono)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.93rem}
+.facts dt{color:var(--muted)} .facts dd{margin:0;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.explain{font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:.85rem}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.challenge{border-top:1px dashed var(--line);padding-top:14px;display:grid;gap:8px}
+.challenge .goal{font-weight:700}
+.challenge .ok{color:var(--good);font-weight:700}
+
+/* Tests des ions */
+.tests{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+@media (max-width:640px){.tests{grid-template-columns:1fr;justify-items:center}}
+.tests svg{width:150px;height:auto}
+.tests .side{display:grid;gap:12px;min-width:0;width:100%}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 12px;font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.go{background:var(--ink);color:var(--paper);border:0;border-radius:8px;padding:11px 16px;font-weight:700;justify-self:start}
+.go:disabled{opacity:.5;cursor:default}
+.result{min-height:3.2em}
+#drop{transition:transform .7s cubic-bezier(.5,0,1,1),opacity .2s}
+#ppt{transition:opacity 1.2s ease .5s}
+@media (prefers-reduced-motion:reduce){#drop,#ppt{transition:none}}
+
+/* Exercices */
+.exos{display:grid;gap:16px;counter-reset:exo}
+.exo{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;display:grid;gap:10px;min-width:0}
+.exo h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.lvl{font:600 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.exo ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details .corr{margin-top:10px;display:grid;gap:6px;padding:12px 14px;background:var(--paper);border-radius:8px}
+
+/* QCM */
+.qcm{display:grid;gap:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:8px}
+.q .qt{font-weight:700}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:6px}
+.q label:hover{background:var(--paper)}
+.q input{margin-top:.35em;accent-color:var(--accent)}
+.q .fb{font-size:.92rem}
+.q.right{border-color:var(--good)} .q.wrong{border-color:var(--bad)}
+.fb.r{color:var(--good)} .fb.w{color:var(--bad)}
+.score{font:800 1.3rem var(--f-display)}
+
+/* Brevet */
+.doc{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--paper);display:grid;gap:8px}
+.doc .lbl{font:600 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pts{font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.qlist{margin:0;padding-left:1.3em;display:grid;gap:8px}
+.qlist li::marker{font-weight:700}
+
+
+/* --- Avis : J'aime + commentaires --- */
+.avis{padding-block:40px;border-top:1px solid var(--line)}
+.avis .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:14px;max-width:640px}
+.avis h2{font-size:1.5rem}
+.avis .acts{display:flex;gap:10px;flex-wrap:wrap}
+.abtn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:700}
+.abtn svg{width:22px;height:22px}
+.abtn[aria-pressed="true"]{border-color:#d1495b;color:#d1495b}
+.abtn[aria-pressed="true"] .heart{fill:#d1495b}
+.cform{display:grid;gap:10px}
+.cform label{font-weight:700;font-size:.92rem}
+.cform input,.cform textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+.cform textarea{min-height:110px;resize:vertical}
+.cform .note{font-size:.85rem;color:var(--muted)}
+.amsg{font-weight:700;color:var(--good)}
+.amsg.err{color:var(--bad)}
+.fab{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;gap:10px}
+.fab button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.18);display:grid;place-items:center}
+.fab svg{width:24px;height:24px}
+.fab button[aria-pressed="true"]{color:#d1495b;border-color:#d1495b}
+.fab button[aria-pressed="true"] .heart{fill:#d1495b}
+footer .wrap{padding-bottom:84px}
+
+
+.free{display:flex;gap:12px;align-items:flex-start;max-width:62ch;border:1px solid rgba(238,243,251,.28);border-radius:10px;padding:12px 16px;background:rgba(127,211,240,.08)}
+.free svg{width:22px;height:22px;flex:none;margin-top:2px}
+.free p{margin:0;font-size:.95rem}
+
+footer{background:var(--hero);color:var(--hero-ink)}
+footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem}
+footer span{opacity:.75}
+
+/* --- Chapitre 3 --- */
+:root{--atC:#3a3f47;--atH:#f4f6f8;--atO:#d1495b;--atFe:#b4561c;--atCu:#c47a3a;--atStroke:#5a6680}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--atC:#6b7280;--atStroke:#c3cbe0}}
+:root[data-theme="dark"]{--atC:#6b7280;--atStroke:#c3cbe0}
+.eqlab{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:16px}
+.eqline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font:800 clamp(1.3rem,4.5vw,2rem)/1.2 var(--f-display);text-align:center}
+.eqline .ok{color:var(--good)} .eqline .ko{color:var(--bad)}
+.sides{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start}
+@media (max-width:620px){.sides{grid-template-columns:1fr}.sides .arrow{transform:rotate(90deg);justify-self:center}}
+.side{display:grid;gap:10px;min-width:0}
+.species{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:8px;background:var(--paper)}
+.species .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.species .f{font:800 1.15rem var(--f-display)}
+.mols{display:flex;flex-wrap:wrap;gap:4px;min-height:44px;align-items:center}
+.mols svg{height:40px;width:auto}
+.arrow{font:800 2rem var(--f-display);align-self:center;color:var(--muted)}
+.scalebox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:center}
+@media (max-width:620px){.scalebox{grid-template-columns:1fr}}
+.scalebox svg{width:100%;max-width:320px;height:auto;justify-self:center}
+#beam{transition:transform .5s cubic-bezier(.3,1.4,.5,1);transform-origin:160px 60px}
+@media (prefers-reduced-motion:reduce){#beam{transition:none}}
+.count td.ok{color:var(--good);font-weight:700} .count td.ko{color:var(--bad);font-weight:700}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.minilab{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px;align-content:start;min-width:0}
+.minilab svg{width:100%;max-width:220px;height:auto;justify-self:center;display:block}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.go.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#chaux,#poudre{transition:fill 1.6s,opacity 1.6s}
+@media (prefers-reduced-motion:reduce){#chaux,#poudre{transition:none}}
+.combo{background:var(--card);border:1px solid var(--line);border-radius:12px;display:grid;gap:0}
+.combo .stage{border-right:0;border-bottom:1px solid var(--line)}
+.combo .panel{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;color:var(--muted)}
+.legend .dot{border:1px solid var(--atStroke)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <div class="tile" aria-hidden="true"><span class="z">3e</span><span class="s">Rx</span><span class="n">réactions</span></div>
+      <div>
+        <div class="brand-name">Le Labo du Brevet</div>
+        <div class="brand-sub">Cours, animations et exercices de physique-chimie · Prof M. Elamdouni</div>
+      </div>
+    </div>
+    <h1>Transformations <em>chimiques</em></h1>
+    <p class="lede">Reconnaître une transformation chimique, écrire et ajuster une équation de réaction, comprendre pourquoi la masse se conserve, et identifier les produits d'une combustion.</p>
+    <div class="free"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#7fd3f0"/></svg><p><strong>Ce site est entièrement gratuit.</strong> Les cours, les animations, les exercices et les sujets type brevet sont en accès libre, sans inscription. Je l'ai créé pour aider mes élèves et leur transmettre un bon savoir scientifique. M. Elamdouni</p></div>
+    <ul class="chapters" aria-label="Chapitres de 3e">
+      <li><a href="index.html">Atomes et ions</a></li>
+      <li><a href="acides-bases.html">Acides et bases</a></li>
+      <li class="on">Transformations chimiques</li>
+      <li>Gravitation et poids · bientôt</li>
+      <li>Énergie et puissance · bientôt</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap">
+    <a href="#cours">Résumé de cours</a>
+    <a href="#combustion">Combustion animée</a>
+    <a href="#equation">Ajuste l'équation</a>
+    <a href="#tests">Tests des produits</a>
+    <a href="#qcm">QCM</a>
+    <a href="#exercices">Exercices</a>
+    <a href="#brevet">Type brevet</a>
+  </div>
+</nav>
+
+<main>
+<section id="cours"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Résumé de cours</div>
+    <h2>L'essentiel à retenir</h2>
+    <p>Tout le chapitre en une page.</p>
+  </div>
+  <div class="course">
+    <div class="grid2">
+      <div class="block">
+        <h3>1. Physique ou chimique ?</h3>
+        <ul>
+          <li><strong>Transformation physique</strong> : les espèces chimiques restent les mêmes, seul leur état change (fusion de la glace, dissolution du sucre, évaporation).</li>
+          <li><strong>Transformation chimique</strong> : des espèces disparaissent et de <strong>nouvelles espèces apparaissent</strong> (combustion, rouille, cuisson).</li>
+        </ul>
+        <p class="key">Les <strong>réactifs</strong> sont consommés, les <strong>produits</strong> sont formés.</p>
+      </div>
+      <div class="block">
+        <h3>2. Les atomes se réarrangent</h3>
+        <p>Au cours d'une transformation chimique, les molécules des réactifs se cassent et leurs <strong>atomes se réarrangent</strong> pour former les molécules des produits.</p>
+        <p>Aucun atome n'apparaît, aucun ne disparaît : <strong>les atomes se conservent</strong>, en nature et en nombre.</p>
+        <div class="legend">
+          <span><span class="dot" style="background:var(--atC)"></span>Carbone C</span>
+          <span><span class="dot" style="background:var(--atH)"></span>Hydrogène H</span>
+          <span><span class="dot" style="background:var(--atO)"></span>Oxygène O</span>
+        </div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="block">
+        <h3>3. L'équation de réaction</h3>
+        <p>On écrit les réactifs à gauche, les produits à droite, séparés par une flèche :</p>
+        <p class="key">CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O</p>
+        <p>Les nombres devant les formules sont des <strong>coefficients</strong>. On les choisit pour avoir <strong>le même nombre de chaque atome</strong> des deux côtés : on dit que l'équation est <strong>ajustée</strong>. Le coefficient 1 ne s'écrit pas.</p>
+      </div>
+      <div class="block">
+        <h3>4. La masse se conserve</h3>
+        <p>Comme les atomes se conservent, <strong>la masse totale des réactifs consommés est égale à la masse totale des produits formés</strong>. C'est la loi de conservation de la masse, énoncée par Lavoisier.</p>
+        <p class="key">Exemple : 12 g de carbone + 32 g de dioxygène → 44 g de dioxyde de carbone</p>
+      </div>
+    </div>
+    <div class="block">
+      <h3>5. Les combustions</h3>
+      <p>Une combustion est une transformation chimique entre un <strong>combustible</strong> (carbone, méthane, butane…) et un <strong>comburant</strong>, le dioxygène O<sub>2</sub> de l'air.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Produit formé</th><th>Test d'identification</th><th>Résultat</th></tr></thead>
+        <tbody>
+          <tr><td>Dioxyde de carbone CO<sub>2</sub></td><td>Eau de chaux</td><td>L'eau de chaux se <strong>trouble</strong></td></tr>
+          <tr><td>Eau H<sub>2</sub>O</td><td>Sulfate de cuivre anhydre (blanc)</td><td>Il devient <strong>bleu</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p>Quand le dioxygène manque, la combustion est <strong>incomplète</strong> : flamme jaune, fumées noires (carbone) et surtout <strong>monoxyde de carbone CO</strong>, un gaz incolore, inodore et mortel. D'où l'importance d'aérer et d'utiliser un détecteur de CO.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="combustion"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Animation</div>
+    <h2>La combustion du méthane, atome par atome</h2>
+    <p>Lance la réaction : les liaisons se cassent, puis les mêmes atomes se recombinent pour former de nouvelles molécules.</p>
+  </div>
+  <div class="combo">
+    <div class="stage">
+      <canvas id="cv3" role="img" aria-label="Molécules de méthane et de dioxygène qui se transforment en dioxyde de carbone et en eau"></canvas>
+    </div>
+    <div class="panel">
+      <p class="explain" id="ctx" style="flex:1 1 260px">Réactifs : une molécule de méthane CH<sub>4</sub> et deux molécules de dioxygène O<sub>2</sub>.</p>
+      <div class="btns"><button class="go" id="cgo">Lancer la réaction</button><button class="go alt" id="cres">Recommencer</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="equation"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Animation interactive</div>
+    <h2>Ajuste l'équation… et équilibre la balance</h2>
+    <p>Choisis une réaction, puis modifie les coefficients jusqu'à avoir le même nombre de chaque atome des deux côtés. La balance montre si la masse est conservée.</p>
+  </div>
+  <div class="eqlab">
+    <div class="chips" id="rxsel"></div>
+    <div class="eqline" id="eqline"></div>
+    <div class="sides">
+      <div class="side" id="left"></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="side" id="right"></div>
+    </div>
+    <div class="scalebox">
+      <svg viewBox="0 0 320 170" role="img" aria-label="Balance comparant la masse des réactifs et des produits">
+        <path d="M160 60 L140 150 H180 Z" fill="var(--line)"/>
+        <rect x="110" y="150" width="100" height="8" rx="3" fill="var(--muted)"/>
+        <g id="beam">
+          <rect x="30" y="56" width="260" height="8" rx="4" fill="var(--ink)"/>
+          <path d="M50 64 L30 110 M50 64 L70 110" stroke="var(--muted)" stroke-width="1.5"/>
+          <path d="M270 64 L250 110 M270 64 L290 110" stroke="var(--muted)" stroke-width="1.5"/>
+          <path d="M22 110 h56 a28 10 0 0 1 -56 0z" fill="var(--accent)"/>
+          <path d="M242 110 h56 a28 10 0 0 1 -56 0z" fill="var(--accent)"/>
+          <text x="50" y="140" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--ink)">Réactifs</text>
+          <text x="270" y="140" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--ink)">Produits</text>
+        </g>
+        <circle cx="160" cy="60" r="6" fill="var(--ink)"/>
+      </svg>
+      <div style="display:grid;gap:10px;min-width:0">
+        <div class="tbl"><table class="count"><thead><tr><th>Atome</th><th>Gauche</th><th>Droite</th><th></th></tr></thead><tbody id="cnt"></tbody></table></div>
+        <p class="explain" id="eqx"></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="tests"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Expériences virtuelles</div>
+    <h2>Identifier les produits d'une combustion</h2>
+    <p>On fait brûler du méthane sous un flacon retourné. Il se forme de la buée sur les parois et un gaz. Testons-les.</p>
+  </div>
+  <div class="mini">
+    <div class="minilab">
+      <h3>Le gaz : test à l'eau de chaux</h3>
+      <svg viewBox="0 0 200 220" role="img" aria-label="Flacon contenant de l'eau de chaux">
+        <defs><clipPath id="fl"><path d="M80 20 h40 v50 l40 70 a20 20 0 0 1 -18 30 H58 a20 20 0 0 1 -18 -30 l40 -70z"/></clipPath></defs>
+        <g clip-path="url(#fl)"><rect id="chaux" x="30" y="125" width="140" height="60" fill="#dbe9f4" opacity=".6"/></g>
+        <path d="M80 20 h40 v50 l40 70 a20 20 0 0 1 -18 30 H58 a20 20 0 0 1 -18 -30 l40 -70z" fill="none" stroke="var(--ink)" stroke-width="3"/>
+        <rect x="76" y="10" width="48" height="12" rx="3" fill="var(--neutron)"/>
+      </svg>
+      <p class="explain" id="t1">Le flacon contient le gaz de la combustion et un peu d'eau de chaux, limpide.</p>
+      <div class="btns"><button class="go" id="t1go">Agiter le flacon</button></div>
+    </div>
+    <div class="minilab">
+      <h3>La buée : test au sulfate de cuivre anhydre</h3>
+      <svg viewBox="0 0 200 220" role="img" aria-label="Verre de montre avec du sulfate de cuivre anhydre">
+        <path d="M30 140 q70 50 140 0" fill="none" stroke="var(--ink)" stroke-width="3"/>
+        <ellipse id="poudre" cx="100" cy="146" rx="42" ry="10" fill="#f1f3f5" stroke="var(--atStroke)" stroke-width="1"/>
+        <g id="gout" opacity="0" fill="#9fd3f4"><path d="M100 70 q-8 14 0 20 q8 -6 0 -20z"/><path d="M84 95 q-6 10 0 15 q6 -5 0 -15z"/><path d="M116 92 q-6 10 0 15 q6 -5 0 -15z"/></g>
+      </svg>
+      <p class="explain" id="t2">Le verre de montre contient du sulfate de cuivre anhydre, une poudre blanche.</p>
+      <div class="btns"><button class="go" id="t2go">Déposer la buée recueillie</button></div>
+    </div>
+  </div>
+  <div class="btns" style="margin-top:14px"><button class="go alt" id="tres">Recommencer les deux tests</button></div>
+</div></section>
+
+<section id="qcm"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Auto-évaluation</div>
+    <h2>QCM : as-tu compris ?</h2>
+    <p>Six questions, une seule bonne réponse à chaque fois.</p>
+  </div>
+  <form class="qcm" id="qform"></form>
+</div></section>
+
+<section id="exercices"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Série d'exercices</div>
+    <h2>Je m'entraîne</h2>
+    <p>Du plus simple au plus difficile. Cherche d'abord, puis ouvre la correction.</p>
+  </div>
+  <div class="exos">
+    <article class="exo">
+      <h3>Exercice 1 · Physique ou chimique ? <span class="lvl">Facile</span></h3>
+      <p>Indique pour chaque situation s'il s'agit d'une transformation physique ou chimique : a. la fonte d'un glaçon ; b. une bougie qui brûle ; c. le sucre qui se dissout dans le thé ; d. un clou qui rouille ; e. un œuf qui cuit ; f. l'eau d'une flaque qui s'évapore.</p>
+      <details><summary>Voir la correction</summary><div class="corr">
+        <p>Physiques : <strong>a, c, f</strong> (les espèces chimiques ne changent pas).</p>
+        <p>Chimiques : <strong>b, d, e</strong> (de nouvelles espèces apparaissent).</p>
+      </div></details>
+    </article>
+
+    <article class="exo">
+      <h3>Exercice 2 · La combustion du carbone <span class="lvl">Facile</span></h3>
+      <p>Un morceau de charbon de bois (carbone) brûle dans un flacon de dioxygène. Après la combustion, on verse de l'eau de chaux dans le flacon : elle se trouble.</p>
+      <ol>
+        <li>Quels sont les réactifs ? Quel est le produit ?</li>
+        <li>Que montre le test à l'eau de chaux ?</li>
+        <li>Écris l'équation de la réaction et vérifie qu'elle est ajustée.</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="corr">
+        <p>1. Réactifs : carbone et dioxygène. Produit : dioxyde de carbone.</p>
+        <p>2. L'eau de chaux qui se trouble montre la présence de <strong>dioxyde de carbone</strong>.</p>
+        <p>3. <strong>C + O<sub>2</sub> → CO<sub>2</sub></strong>. À gauche : 1 C et 2 O ; à droite : 1 C et 2 O. Elle est ajustée.</p>
+      </div></details>
+    </article>
+
+    <article class="exo">
+      <h3>Exercice 3 · Ajuster des équations <span class="lvl">Moyen</span></h3>
+      <p>Ajuste les équations suivantes en plaçant les bons coefficients :</p>
+      <ol>
+        <li>H<sub>2</sub> + O<sub>2</sub> → H<sub>2</sub>O</li>
+        <li>Cu + O<sub>2</sub> → CuO</li>
+        <li>Fe + O<sub>2</sub> → Fe<sub>3</sub>O<sub>4</sub></li>
+        <li>Al + O<sub>2</sub> → Al<sub>2</sub>O<sub>3</sub></li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="corr">
+        <p>1. <strong>2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O</strong> (4 H et 2 O de chaque côté)</p>
+        <p>2. <strong>2 Cu + O<sub>2</sub> → 2 CuO</strong> (2 Cu et 2 O)</p>
+        <p>3. <strong>3 Fe + 2 O<sub>2</sub> → Fe<sub>3</sub>O<sub>4</sub></strong> (3 Fe et 4 O)</p>
+        <p>4. <strong>4 Al + 3 O<sub>2</sub> → 2 Al<sub>2</sub>O<sub>3</sub></strong> (4 Al et 6 O)</p>
+      </div></details>
+    </article>
+
+    <article class="exo">
+      <h3>Exercice 4 · La masse se conserve <span class="lvl">Moyen</span></h3>
+      <ol>
+        <li>On fait brûler complètement 6 g de carbone. Il a réagi avec 16 g de dioxygène. Quelle masse de dioxyde de carbone s'est formée ?</li>
+        <li>Léa pèse un flacon fermé contenant de la paille de fer et de l'air : 152,0 g. Elle déclenche la combustion du fer à l'intérieur sans ouvrir le flacon. Quelle masse indiquera la balance à la fin ? Justifie.</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="corr">
+        <p>1. La masse se conserve : 6 + 16 = <strong>22 g</strong> de dioxyde de carbone.</p>
+        <p>2. Toujours <strong>152,0 g</strong> : le flacon est fermé, aucun atome n'entre ni ne sort, la masse totale est conservée.</p>
+      </div></details>
+    </article>
+
+    <article class="exo">
+      <h3>Exercice 5 · Danger, combustion incomplète <span class="lvl">Difficile</span></h3>
+      <p>Dans une salle de bains mal aérée, la flamme d'un chauffe-eau au gaz devient jaune et le plafond noircit.</p>
+      <ol>
+        <li>Quel réactif manque ? Comment appelle-t-on ce type de combustion ?</li>
+        <li>Quel est le dépôt noir ?</li>
+        <li>Quel gaz dangereux se forme ? Pourquoi est-il particulièrement dangereux ?</li>
+        <li>Propose deux mesures de prévention.</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="corr">
+        <p>1. Il manque du <strong>dioxygène</strong> : la combustion est <strong>incomplète</strong>.</p>
+        <p>2. Du <strong>carbone</strong> (suie).</p>
+        <p>3. Le <strong>monoxyde de carbone CO</strong> : il est toxique et mortel, et on ne peut ni le voir ni le sentir.</p>
+        <p>4. Aérer la pièce et faire entretenir l'appareil chaque année ; installer un détecteur de monoxyde de carbone.</p>
+      </div></details>
+    </article>
+  </div>
+</div></section>
+
+<section id="brevet"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Sujet type brevet · 12 points</div>
+    <h2>La chaudière au gaz</h2>
+    <p>Exercice inédit dans l'esprit du brevet. Conditions réelles : 20 minutes, calculatrice autorisée.</p>
+  </div>
+  <div class="block" style="gap:16px">
+    <p>La famille de Yanis se chauffe avec une chaudière au gaz naturel, composé principalement de méthane CH<sub>4</sub>. Le technicien explique que dans une chaudière bien réglée, la combustion est complète.</p>
+    <div class="doc">
+      <div class="lbl">Document · Combustion complète du méthane</div>
+      <p>Lorsque 16 g de méthane brûlent complètement, ils réagissent avec 64 g de dioxygène. Il se forme 44 g de dioxyde de carbone et de l'eau.</p>
+      <p class="mono">CH<sub>4</sub> + … O<sub>2</sub> → CO<sub>2</sub> + … H<sub>2</sub>O</p>
+    </div>
+    <ol class="qlist">
+      <li>Nomme les réactifs et les produits de cette combustion. Lequel des réactifs est le combustible ? <span class="pts">(2 pts)</span></li>
+      <li>Recopie et ajuste l'équation de réaction. Justifie par un décompte des atomes. <span class="pts">(3 pts)</span></li>
+      <li>Calcule la masse d'eau formée. Cite la loi utilisée. <span class="pts">(3 pts)</span></li>
+      <li>Décris une expérience permettant de vérifier que l'un des produits est du dioxyde de carbone. <span class="pts">(2 pts)</span></li>
+      <li>Le technicien conseille d'installer un détecteur. Explique pourquoi, en citant le gaz dangereux concerné. <span class="pts">(2 pts)</span></li>
+    </ol>
+    <details><summary>Voir la correction et le barème</summary><div class="corr">
+      <p><strong>1.</strong> Réactifs : méthane et dioxygène. Produits : dioxyde de carbone et eau (1 pt). Le combustible est le méthane (1 pt).</p>
+      <p><strong>2.</strong> <strong>CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O</strong> (1 pt). Gauche : 1 C, 4 H, 4 O. Droite : 1 C, 4 H, 4 O (2 pts).</p>
+      <p><strong>3.</strong> Conservation de la masse (1 pt) : 16 + 64 = 44 + m, donc m = 80 − 44 = <strong>36 g</strong> d'eau (2 pts).</p>
+      <p><strong>4.</strong> On recueille le gaz dans un flacon contenant de l'eau de chaux et on agite (1 pt) : l'eau de chaux se trouble (1 pt).</p>
+      <p><strong>5.</strong> Si la chaudière est mal réglée ou mal aérée, la combustion devient incomplète et produit du <strong>monoxyde de carbone</strong> (1 pt), un gaz toxique, incolore et inodore que seul un détecteur peut repérer (1 pt).</p>
+    </div></details>
+  </div>
+</div></section>
+</main>
+
+
+<section class="avis" id="avis"><div class="wrap">
+  <div class="box">
+    <div class="eyebrow" style="margin:0">Ton avis</div>
+    <h2>Ce chapitre t'a aidé ?</h2>
+    <div class="acts">
+      <button type="button" class="abtn" id="likeBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="heart" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="likeTxt">J'aime</span></button>
+    </div>
+    <form class="cform" name="commentaire" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="cform">
+      <input type="hidden" name="form-name" value="commentaire">
+      <input type="hidden" name="page" value="Transformations chimiques">
+      <p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
+      <label for="cprenom">Ton prénom (facultatif)</label>
+      <input id="cprenom" name="prenom" maxlength="40" autocomplete="off">
+      <label for="cmsg">Ton commentaire ou ta question</label>
+      <textarea id="cmsg" name="message" maxlength="800" required></textarea>
+      <p class="note">Ton message est envoyé au professeur, il n'est pas publié sur le site. N'écris ni ton nom complet, ni ton adresse, ni ton numéro.</p>
+      <button class="go" type="submit" style="justify-self:start">Envoyer</button>
+      <p class="amsg" id="cstate" role="status"></p>
+    </form>
+  </div>
+  <form name="jaime" method="POST" data-netlify="true" hidden><input type="hidden" name="form-name" value="jaime"><input type="hidden" name="page" value="Transformations chimiques"></form>
+</div></section>
+<div class="fab" aria-label="Réagir">
+  <button type="button" id="fabLike" aria-pressed="false" aria-label="J'aime ce chapitre"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="heart" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+  <button type="button" id="fabCom" aria-label="Laisser un commentaire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+</div>
+
+<footer><div class="wrap">
+  <strong>Le Labo du Brevet</strong>
+  <span>© 2026 M. Elamdouni · Professeur de physique-chimie · Collège</span>
+</div></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* ---------- Données des atomes ---------- */
+const AT={C:{r:1,c:"--atC",m:12},H:{r:.62,c:"--atH",m:1},O:{r:.92,c:"--atO",m:16},Fe:{r:1.1,c:"--atFe",m:56},Cu:{r:1.1,c:"--atCu",m:63.5}};
+/* Formes des molécules : [élément, x, y] */
+const SP={
+  C:{f:"C",a:[["C",0,0]]},
+  O2:{f:"O<sub>2</sub>",a:[["O",-.85,0],["O",.85,0]]},
+  CO2:{f:"CO<sub>2</sub>",a:[["O",-1.7,0],["C",0,0],["O",1.7,0]]},
+  H2:{f:"H<sub>2</sub>",a:[["H",-.55,0],["H",.55,0]]},
+  H2O:{f:"H<sub>2</sub>O",a:[["H",-1.05,.7],["H",1.05,.7],["O",0,0]]},
+  CH4:{f:"CH<sub>4</sub>",a:[["H",-1,-.9],["H",1,-.9],["H",-1,.9],["H",1,.9],["C",0,0]]},
+  Cu:{f:"Cu",a:[["Cu",0,0]]},
+  CuO:{f:"CuO",a:[["Cu",-.95,0],["O",.95,0]]},
+  Fe:{f:"Fe",a:[["Fe",0,0]]},
+  Fe3O4:{f:"Fe<sub>3</sub>O<sub>4</sub>",a:[["O",-1.9,-.9],["O",1.9,-.9],["O",-1.9,.9],["O",1.9,.9],["Fe",-1.05,0],["Fe",1.05,0],["Fe",0,-1.2]]}
+};
+function molSVG(k){
+  const s=SP[k];let minx=9,maxx=-9,miny=9,maxy=-9;
+  s.a.forEach(([e,x,y])=>{const r=AT[e].r;minx=Math.min(minx,x-r);maxx=Math.max(maxx,x+r);miny=Math.min(miny,y-r);maxy=Math.max(maxy,y+r)});
+  const pad=.15;
+  return `<svg viewBox="${minx-pad} ${miny-pad} ${maxx-minx+2*pad} ${maxy-miny+2*pad}" aria-hidden="true">`+
+    s.a.map(([e,x,y])=>`<circle cx="${x}" cy="${y}" r="${AT[e].r}" fill="var(${AT[e].c})" stroke="var(--atStroke)" stroke-width=".08"/>`).join("")+`</svg>`;
+}
+function atomsOf(k){const o={};SP[k].a.forEach(([e])=>o[e]=(o[e]||0)+1);return o}
+
+/* ---------- Équilibreur ---------- */
+const RX=[
+  {n:"Combustion du carbone",L:["C","O2"],R:["CO2"],sol:[1,1,1]},
+  {n:"Formation de l'eau",L:["H2","O2"],R:["H2O"],sol:[2,1,2]},
+  {n:"Combustion du méthane",L:["CH4","O2"],R:["CO2","H2O"],sol:[1,2,1,2]},
+  {n:"Oxydation du cuivre",L:["Cu","O2"],R:["CuO"],sol:[2,1,2]},
+  {n:"Combustion du fer",L:["Fe","O2"],R:["Fe3O4"],sol:[3,2,1]}
+];
+let rx=2,co=[];
+const rxsel=$("rxsel");
+RX.forEach((r,i)=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=r.n;b.onclick=()=>{rx=i;initRx()};rxsel.appendChild(b)});
+function initRx(){
+  const r=RX[rx];co=r.L.concat(r.R).map(()=>1);
+  rxsel.querySelectorAll("button").forEach((b,i)=>{b.style.borderColor=i===rx?"var(--accent)":"";b.style.color=i===rx?"var(--accent)":""});
+  const card=(k,i)=>`<div class="species"><div class="top"><span class="f" id="f${i}"></span><span class="ctrl" style="grid-template-columns:auto auto auto;display:grid;gap:6px;align-items:center"><button class="step" data-i="${i}" data-d="-1" aria-label="Diminuer le coefficient">−</button><span class="val" id="c${i}">1</span><button class="step" data-i="${i}" data-d="1" aria-label="Augmenter le coefficient">+</button></span></div><div class="mols" id="m${i}"></div></div>`;
+  $("left").innerHTML=r.L.map((k,i)=>card(k,i)).join("");
+  $("right").innerHTML=r.R.map((k,i)=>card(k,i+r.L.length)).join("");
+  document.querySelectorAll("#equation .step").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,v=co[i]+ +b.dataset.d;if(v<1||v>6)return;co[i]=v;renderRx()});
+  renderRx();
+}
+function renderRx(){
+  const r=RX[rx],all=r.L.concat(r.R),nL=r.L.length;
+  all.forEach((k,i)=>{$("c"+i).textContent=co[i];$("f"+i).innerHTML=SP[k].f;$("m"+i).innerHTML=Array(co[i]).fill(molSVG(k)).join("")});
+  const cnt=[{},{}];let mL=0,mR=0;
+  all.forEach((k,i)=>{const side=i<nL?0:1,a=atomsOf(k);for(const e in a){cnt[side][e]=(cnt[side][e]||0)+a[e]*co[i];if(side)mR+=AT[e].m*a[e]*co[i];else mL+=AT[e].m*a[e]*co[i]}});
+  const els=[...new Set(Object.keys(cnt[0]).concat(Object.keys(cnt[1])))];
+  let ok=true;
+  $("cnt").innerHTML=els.map(e=>{const a=cnt[0][e]||0,b=cnt[1][e]||0,g=a===b;if(!g)ok=false;return `<tr><td><span class="dot" style="background:var(${AT[e].c});border:1px solid var(--atStroke)"></span>${e}</td><td>${a}</td><td>${b}</td><td class="${g?"ok":"ko"}">${g?"✓":"✗"}</td></tr>`}).join("");
+  const term=(k,i)=>(co[i]>1?co[i]+" ":"")+SP[k].f;
+  $("eqline").innerHTML=r.L.map((k,i)=>term(k,i)).join(" + ")+` <span class="${ok?"ok":"ko"}">→</span> `+r.R.map((k,i)=>term(k,i+nL)).join(" + ");
+  const ang=Math.max(-14,Math.min(14,(mR-mL)*0.25));
+  $("beam").style.transform=`rotate(${-ang}deg)`;
+  const min=r.sol.every((s,i)=>s===co[i]);
+  $("eqx").innerHTML=ok?(min?"Bravo, l'équation est ajustée ! Il y a autant de chaque atome des deux côtés : la masse est conservée, la balance est à l'équilibre.":"L'équation est équilibrée, mais on peut la simplifier : cherche les plus petits coefficients possibles.")
+    :"La balance penche : il n'y a pas le même nombre de chaque atome des deux côtés. Change les coefficients.";
+}
+initRx();
+
+/* ---------- Combustion du méthane animée ---------- */
+const cv=$("cv3"),cx=cv.getContext("2d");let W=0,H=0;
+/* positions réactifs (A) et produits (B), en fractions du canevas */
+const ATOMS=[
+ {e:"C",A:[.22,.5],B:[.33,.5]},
+ {e:"H",A:[.16,.39],B:[.67,.36]},{e:"H",A:[.28,.39],B:[.79,.36]},
+ {e:"H",A:[.16,.61],B:[.67,.8]},{e:"H",A:[.28,.61],B:[.79,.8]},
+ {e:"O",A:[.56,.27],B:[.21,.5]},{e:"O",A:[.66,.27],B:[.73,.27]},
+ {e:"O",A:[.56,.73],B:[.45,.5]},{e:"O",A:[.66,.73],B:[.73,.71]}
+];
+const BA=[[0,1],[0,2],[0,3],[0,4],[5,6],[7,8]],BB=[[0,5],[0,7],[6,1],[6,2],[8,3],[8,4]];
+const LA=[["CH₄",.22,.86],["O₂",.61,.13],["O₂",.61,.94]],LB=[["CO₂",.33,.7],["H₂O",.73,.13],["H₂O",.73,.97]];
+let t=0,running=false,start=0;
+function size(){const r=cv.parentElement.getBoundingClientRect();W=Math.max(260,r.width-28);H=Math.min(W*.55,340);H=Math.max(H,220);const d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;cv.style.height=H+"px";cx.setTransform(d,0,0,d,0,0)}
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function pos(i,now){
+  const a=ATOMS[i];const k=ease(Math.min(1,Math.max(0,(t-.25)/.6)));
+  let x=a.A[0]+(a.B[0]-a.A[0])*k,y=a.A[1]+(a.B[1]-a.A[1])*k;
+  if(!reduce){const w=(t>0&&t<1)?.012:.004;x+=Math.sin(now/300+i*1.7)*w;y+=Math.cos(now/350+i*2.3)*w}
+  return [x*W,y*H];
+}
+function drawC(now){
+  cx.clearRect(0,0,W,H);
+  const s=Math.max(.7,Math.min(1.3,W/600)),P=ATOMS.map((_,i)=>pos(i,now)),st=cssv("--atStroke"),ink=cssv("--ink");
+  const bond=(list,alpha)=>{if(alpha<=0)return;cx.globalAlpha=alpha;cx.strokeStyle=cssv("--muted");cx.lineWidth=5*s;list.forEach(([a,b])=>{cx.beginPath();cx.moveTo(...P[a]);cx.lineTo(...P[b]);cx.stroke()});cx.globalAlpha=1};
+  bond(BA,1-Math.min(1,t/.25));bond(BB,Math.max(0,(t-.85)/.15));
+  ATOMS.forEach((a,i)=>{cx.beginPath();cx.arc(P[i][0],P[i][1],AT[a.e].r*16*s,0,7);cx.fillStyle=cssv(AT[a.e].c);cx.fill();cx.strokeStyle=st;cx.lineWidth=1.2;cx.stroke()});
+  cx.font=`800 ${15*s}px "Bricolage Grotesque", sans-serif`;cx.textAlign="center";cx.fillStyle=ink;
+  const lab=(L,al)=>{if(al<=0)return;cx.globalAlpha=al;L.forEach(([n,x,y])=>cx.fillText(n,x*W,y*H));cx.globalAlpha=1};
+  lab(LA,1-Math.min(1,t/.2));lab(LB,Math.max(0,(t-.85)/.15));
+}
+function loopC(now){
+  if(running){t=Math.min(1,(now-start)/2600);if(t>=1){running=false;doneC()}}
+  drawC(now);if(!reduce)requestAnimationFrame(loopC);
+}
+function doneC(){$("ctx").innerHTML="Produits : une molécule de dioxyde de carbone CO<sub>2</sub> et deux molécules d'eau H<sub>2</sub>O. Compte les atomes : 1 C, 4 H et 4 O, avant comme après.";$("cgo").disabled=true}
+$("cgo").onclick=()=>{if(running||t>=1)return;$("ctx").textContent="Les liaisons se cassent, les atomes se réarrangent…";if(reduce){t=1;doneC();drawC(0)}else{running=true;start=performance.now()}};
+$("cres").onclick=()=>{running=false;t=0;$("cgo").disabled=false;$("ctx").innerHTML="Réactifs : une molécule de méthane CH<sub>4</sub> et deux molécules de dioxygène O<sub>2</sub>.";if(reduce)drawC(0)};
+size();addEventListener("resize",()=>{size();if(reduce)drawC(0)});
+if(reduce)drawC(0);else requestAnimationFrame(loopC);
+const redraw=()=>{if(reduce)drawC(0)};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",redraw);
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+
+/* ---------- Tests des produits ---------- */
+$("t1go").onclick=()=>{$("chaux").setAttribute("fill","#eef1f4");$("chaux").setAttribute("opacity",".95");$("t1").innerHTML="L'eau de chaux se <strong>trouble</strong> : le gaz formé est du <strong>dioxyde de carbone CO<sub>2</sub></strong>.";$("t1go").disabled=true};
+$("t2go").onclick=()=>{$("gout").setAttribute("opacity","1");setTimeout(()=>{$("poudre").setAttribute("fill","#2f7fd6");$("t2").innerHTML="La poudre devient <strong>bleue</strong> : la buée est de l'<strong>eau H<sub>2</sub>O</strong>."},reduce?0:600);$("t2go").disabled=true};
+$("tres").onclick=()=>{$("chaux").setAttribute("fill","#dbe9f4");$("chaux").setAttribute("opacity",".6");$("poudre").setAttribute("fill","#f1f3f5");$("gout").setAttribute("opacity","0");$("t1").textContent="Le flacon contient le gaz de la combustion et un peu d'eau de chaux, limpide.";$("t2").textContent="Le verre de montre contient du sulfate de cuivre anhydre, une poudre blanche.";$("t1go").disabled=false;$("t2go").disabled=false};
+
+/* ---------- QCM ---------- */
+const Q=[
+ ["Laquelle de ces situations est une transformation chimique ?",["La fonte de la neige","La combustion du bois","La dissolution du sel"],1,"Lors d'une combustion, de nouvelles espèces chimiques apparaissent."],
+ ["Au cours d'une transformation chimique, les atomes :",["disparaissent","se réarrangent","se transforment en d'autres atomes"],1,"Les atomes se conservent : ils se réarrangent pour former de nouvelles molécules."],
+ ["L'équation H₂ + O₂ → H₂O ajustée s'écrit :",["H₂ + O₂ → 2 H₂O","2 H₂ + O₂ → 2 H₂O","2 H₂ + 2 O₂ → H₂O"],1,"4 H et 2 O de chaque côté."],
+ ["12 g de carbone réagissent avec 32 g de dioxygène. Masse de dioxyde de carbone formée :",["20 g","32 g","44 g"],2,"Conservation de la masse : 12 + 32 = 44 g."],
+ ["L'eau de chaux se trouble en présence de :",["dioxyde de carbone","eau","dioxygène"],0,"C'est le test du dioxyde de carbone."],
+ ["Une combustion incomplète peut produire un gaz mortel :",["le dihydrogène","le monoxyde de carbone","le diazote"],1,"Le monoxyde de carbone CO est toxique, incolore et inodore."]
+];
+const f=$("qform");
+f.innerHTML=Q.map((q,i)=>`<fieldset class="q" id="q${i}" style="margin:0"><legend class="qt" style="padding:0">${i+1}. ${q[0]}</legend>${q[1].map((o,j)=>`<label for="q${i}o${j}"><input type="radio" name="q${i}" id="q${i}o${j}" value="${j}"> ${o}</label>`).join("")}<p class="fb" id="fb${i}"></p></fieldset>`).join("")+`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="go" type="submit">Corriger</button><button class="chip" type="button" id="qreset">Recommencer</button><span class="score" id="score"></span></div>`;
+f.addEventListener("submit",e=>{e.preventDefault();let s=0;Q.forEach((q,i)=>{const c=f.querySelector(`input[name=q${i}]:checked`),box=$("q"+i),fb=$("fb"+i);const ok=c&&+c.value===q[2];if(ok)s++;box.className="q "+(ok?"right":"wrong");fb.className="fb "+(ok?"r":"w");fb.textContent=(ok?"Juste. ":c?"Faux. ":"Pas de réponse. ")+q[3]});$("score").textContent="Score : "+s+" / "+Q.length});
+$("qreset").onclick=()=>{f.reset();Q.forEach((q,i)=>{$("q"+i).className="q";$("fb"+i).textContent=""});$("score").textContent=""};
+})();
+</script>
+
+<script>
+(function(){
+var PAGE='Transformations chimiques',KEY="like:"+PAGE,$=function(i){return document.getElementById(i)};
+function enc(o){return Object.keys(o).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(o[k])}).join("&")}
+function post(o){return fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:enc(o)})}
+var liked=false;try{liked=localStorage.getItem(KEY)==="1"}catch(e){}
+function show(){[$("likeBtn"),$("fabLike")].forEach(function(b){b.setAttribute("aria-pressed",liked)});$("likeTxt").textContent=liked?"Merci, tu aimes ce chapitre !":"J'aime"}
+function like(){if(liked)return;liked=true;try{localStorage.setItem(KEY,"1")}catch(e){}show();post({"form-name":"jaime",page:PAGE}).catch(function(){})}
+$("likeBtn").onclick=like;$("fabLike").onclick=like;
+$("fabCom").onclick=function(){$("avis").scrollIntoView({behavior:"smooth"});setTimeout(function(){$("cmsg").focus()},500)};
+$("cform").addEventListener("submit",function(e){e.preventDefault();var f=e.target,st=$("cstate");
+  if(!f.message.value.trim())return;
+  var d={"form-name":"commentaire",page:PAGE,prenom:f.prenom.value,message:f.message.value,"bot-field":f["bot-field"].value};
+  st.className="amsg";st.textContent="Envoi…";
+  post(d).then(function(r){if(!r.ok)throw 0;f.reset();st.textContent="Merci ! Ton message a bien été envoyé au professeur."}).catch(function(){st.className="amsg err";st.textContent="L'envoi n'a pas marché. Vérifie ta connexion et réessaie."})});
+show();
+})();
+</script>
+<script data-goatcounter="https://lelabodubrevet.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+</body>
+</html>
