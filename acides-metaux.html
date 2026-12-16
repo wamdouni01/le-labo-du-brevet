@@ -257,10 +257,22 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 @keyframes amrise{0%{transform:translateY(0);opacity:0}15%{opacity:.95}85%{opacity:.8}100%{transform:translateY(-88px);opacity:0}}
 .am-liq{transition:y .9s ease-out,fill 1.5s}
 .am-metal{transform-box:fill-box;transform-origin:bottom;transition:transform 6s linear}
-.am-match{opacity:0;transform:translate(34px,-18px);transition:transform .6s,opacity .3s}
+.am-match{opacity:0;transform:translate(70px,-20px);transition:transform 1.6s cubic-bezier(.4,0,.3,1),opacity .4s}
+.am-flame{transform-box:fill-box;transform-origin:50% 100%;animation:amflame .32s ease-in-out infinite alternate}
+@keyframes amflame{0%{transform:scale(1,1) rotate(-4deg)}40%{transform:scale(.9,1.12) rotate(3deg)}100%{transform:scale(1.08,.9) rotate(5deg)}}
+.am-h2{opacity:0}
+.on .am-h2{animation:amgas 2s linear infinite}
+@keyframes amgas{0%{transform:translateY(0);opacity:0}20%{opacity:1}75%{opacity:1}100%{transform:translateY(-72px);opacity:0}}
+.am-boom,.am-ring{transform-box:fill-box;transform-origin:center}
+.on .am-boom{animation:amboom 1.3s ease-out both}
+.on .am-ring{animation:amring .8s ease-out both}
+@keyframes amboom{0%{transform:scale(.2);opacity:0}12%{transform:scale(1.2);opacity:1}22%,70%{transform:scale(1);opacity:1}100%{transform:scale(1.08);opacity:0}}
+@keyframes amring{0%{transform:scale(.4);opacity:1}100%{transform:scale(2.2);opacity:0}}
+.am-shake{animation:amshake .4s linear}
+@keyframes amshake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-3px)}40%,80%{transform:translateX(3px)}}
 .am-match.on{opacity:1;transform:none}
-.am-flash{transform-box:fill-box;transform-origin:center;opacity:0}
-.am-flash.on{animation:pop 1s ease-out .55s both}
+.am-flash{opacity:0}
+.am-flash.on{opacity:1}
 .am-drop{opacity:0}
 .on .am-drop{animation:amdrop .7s ease-in 2}
 @keyframes amdrop{0%{transform:translateY(0);opacity:1}90%{opacity:1}100%{transform:translateY(62px);opacity:0}}
@@ -272,7 +284,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .on .am-hole{transform:scale(1)}
 .am-hand{transform-origin:186px 38px;transition:transform 3s ease-in-out}
 .am-hand.on{transform:rotate(360deg)}
-@media (prefers-reduced-motion:reduce){.am-liq,.am-metal,.am-match,.am-thin,.am-hole,.am-hand{transition:none}.fizz .am-bub{animation:none;opacity:.8}.am-flash.on{animation:none;opacity:1}.on .am-drop{animation:none}.on .am-rain{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.am-liq,.am-metal,.am-match,.am-thin,.am-hole,.am-hand{transition:none}.fizz .am-bub{animation:none;opacity:.8}.am-flame,.am-shake,.on .am-boom,.on .am-ring{animation:none}.on .am-h2{animation:none;opacity:1}.on .am-drop{animation:none}.on .am-rain{animation:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -421,18 +433,31 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
     <div class="minilab">
       <h3>Identifier le dihydrogène et l'ion formé</h3>
       <div class="seg" id="iseg" role="group" aria-label="Métal du tube"></div>
-      <svg viewBox="0 0 200 250" role="img" aria-label="Tube à essai où le métal réagit avec l'acide">
+      <svg style="max-width:330px" viewBox="-50 -20 300 270" role="img" aria-label="Tube à essai où le métal réagit avec l'acide">
         <defs><clipPath id="itc"><path d="M75 60 V205 a25 25 0 0 0 50 0 V60 Z"/></clipPath></defs>
-        <g clip-path="url(#itc)">
+        <g id="itube"><g clip-path="url(#itc)">
           <rect id="iliq" class="am-liq" x="70" y="235" width="60" height="120" fill="#dfe9f2" opacity=".6"/>
           <g id="imet" class="vc-fade"><rect x="84" y="206" width="32" height="10" rx="3"/><rect x="90" y="196" width="22" height="10" rx="3"/><rect x="88" y="216" width="24" height="8" rx="3"/></g>
           <g id="ippt" class="vc-fade" opacity="0" stroke-width="1.5"><ellipse cx="100" cy="208" rx="27" ry="20"/><circle cx="87" cy="186" r="7"/><circle cx="110" cy="182" r="8"/><circle cx="99" cy="168" r="5"/></g>
           <g id="ibub" class="am-bubs"></g>
         </g>
         <path d="M75 60 V205 a25 25 0 0 0 50 0 V60" fill="none" stroke="var(--ink)" stroke-width="3"/>
-        <path d="M68 60 H132" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
-        <g id="imatch" class="am-match"><path d="M176 22 L122 50" stroke="#b07a3a" stroke-width="4" stroke-linecap="round"/><path d="M122 50 q-8 -6 -2 -16 q2 8 8 6 q-2 6 -6 10z" fill="#f08c2e"/></g>
-        <g id="iflash" class="am-flash"><circle cx="100" cy="46" r="24" fill="#f2c230" opacity=".9"/><text x="100" y="51" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#132039">POP !</text></g>
+        <path d="M68 60 H132" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></g>
+        <g id="igas" fill="#fff" stroke="#5a6680" stroke-width="1.2">
+          <g class="am-h2"><circle cx="86" cy="100" r="4.5"/><circle cx="93" cy="100" r="4.5"/></g>
+          <g class="am-h2" style="animation-delay:.5s"><circle cx="104" cy="102" r="4.5"/><circle cx="111" cy="102" r="4.5"/></g>
+          <g class="am-h2" style="animation-delay:1s"><circle cx="94" cy="98" r="4.5"/><circle cx="101" cy="98" r="4.5"/></g>
+          <g class="am-h2" style="animation-delay:1.5s"><circle cx="108" cy="100" r="4.5"/><circle cx="115" cy="100" r="4.5"/></g>
+        </g>
+        <g id="imatch" class="am-match">
+          <path d="M122 46 L196 24" stroke="#b07a3a" stroke-width="5" stroke-linecap="round"/>
+          <path d="M121 46 l9 -2.7" stroke="#4b2a1a" stroke-width="7" stroke-linecap="round"/>
+          <g class="am-flame"><path d="M122 50 C106 42 110 26 122 6 C134 26 138 42 122 50Z" fill="#f08c2e"/><path d="M122 48 C113 42 116 32 122 20 C128 32 131 42 122 48Z" fill="#ffe27a"/></g>
+        </g>
+        <g id="iflash" class="am-flash">
+          <circle class="am-ring" cx="100" cy="44" r="30" fill="none" stroke="#f08c2e" stroke-width="3"/>
+          <g class="am-boom"><path d="M100 2 L110 22 L130 10 L127 32 L150 34 L132 48 L146 66 L123 65 L120 86 L102 70 L84 86 L80 65 L56 68 L69 49 L50 36 L73 32 L70 10 L90 22Z" fill="#f2c230" stroke="#f08c2e" stroke-width="2.5" stroke-linejoin="round"/><text x="100" y="51" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="19" fill="#132039">POP !</text></g>
+        </g>
         <g id="idrop" class="vc-fade" opacity="0"><path d="M93 2 h14 v12 h-14z" fill="#d1495b"/><path d="M95 14 h10 v18 l-4 10 h-2 l-4 -10z" fill="none" stroke="var(--ink)" stroke-width="2"/></g>
         <g id="idrops" fill="var(--electron)"><circle class="am-drop" cx="100" cy="46" r="3.5"/><circle class="am-drop" cx="100" cy="46" r="3.5" style="animation-delay:.35s"/><circle class="am-drop" cx="100" cy="46" r="3.5" style="animation-delay:.7s"/></g>
       </svg>
@@ -834,12 +859,15 @@ const I={Fe:["Fer","#7b8290","#c7e6b4","#3f8a3a","#2c6428","vert","fer II Fe<sup
 let ik="Fe",it=[];const il=(f,ms)=>it.push(setTimeout(f,reduce?0:ms)),B=[$("i1"),$("i2"),$("i3")],only=s=>B.forEach((b,i)=>b.disabled=i!==s);
 bubbles($("ibub"),80,205,40,11,1.4);
 function ireset(){it.forEach(clearTimeout);it=[];const d=I[ik];$("iliq").style.y="235px";$("iliq").setAttribute("fill","#dfe9f2");$("imet").setAttribute("fill",d[1]);$("imet").style.opacity=1;$("ippt").style.opacity=0;$("ippt").setAttribute("fill",d[3]);$("ippt").setAttribute("stroke",d[4]);
-  $("ibub").classList.remove("fizz");$("imatch").classList.remove("on");$("iflash").classList.remove("on");$("idrop").style.opacity=0;$("idrops").classList.remove("on");
+  $("ibub").classList.remove("fizz");$("igas").classList.remove("on");$("itube").classList.remove("am-shake");$("imatch").classList.remove("on");$("iflash").classList.remove("on");$("idrop").style.opacity=0;$("idrops").classList.remove("on");
   $("itx").textContent="Métal dans le tube : "+d[0].toLowerCase()+". Commence par verser l'acide chlorhydrique.";only(0)}
 B[0].onclick=()=>{const d=I[ik];$("iliq").style.y="110px";only(-1);$("itx").textContent="Des bulles se forment et le métal disparaît peu à peu. Quel est ce gaz ?";
-  il(()=>{$("ibub").classList.add("fizz");$("imet").style.opacity=.3;$("iliq").setAttribute("fill",d[2]);only(1)},900)};
-B[1].onclick=()=>{only(-1);$("imatch").classList.add("on");$("iflash").classList.add("on");
-  il(()=>$("itx").innerHTML="Petite détonation : le gaz est du <strong>dihydrogène H<sub>2</sub></strong>. Cherchons maintenant l'ion formé.",700);il(()=>{$("imatch").classList.remove("on");if(!reduce)$("iflash").classList.remove("on");only(2)},1700)};
+  il(()=>{$("ibub").classList.add("fizz");$("igas").classList.add("on");$("imet").style.opacity=.3;$("iliq").setAttribute("fill",d[2]);only(1)},900)};
+B[1].onclick=()=>{only(-1);$("imatch").classList.add("on");$("itx").textContent="La flamme approche de l'ouverture du tube, par où sort le gaz…";
+  il(()=>{$("igas").classList.remove("on");$("iflash").classList.add("on");if(!reduce)$("itube").classList.add("am-shake");
+    $("itx").innerHTML="Petite détonation : le gaz est du <strong>dihydrogène H<sub>2</sub></strong>. Il brûle avec le dioxygène de l'air en formant de l'eau. Cherchons maintenant l'ion formé."},1650);
+  il(()=>{$("imatch").classList.remove("on");$("itube").classList.remove("am-shake")},2700);
+  il(()=>{if(!reduce)$("iflash").classList.remove("on");only(2)},3100)};
 B[2].onclick=()=>{const d=I[ik];only(-1);$("iflash").classList.remove("on");$("ibub").classList.remove("fizz");$("imet").style.opacity=0;$("idrop").style.opacity=1;$("idrops").classList.add("on");
   il(()=>$("ippt").style.opacity=1,900);
   il(()=>{$("idrop").style.opacity=0;$("idrops").classList.remove("on");$("itx").innerHTML=`Précipité ${d[5]} : la solution contient des <strong>ions ${d[6]}</strong>.`+(ik==="Fe"?"":" Attention : le zinc et l'aluminium donnent tous les deux un précipité blanc, ce test seul ne les distingue pas.")},1900)};
