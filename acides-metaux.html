@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Le Labo du Brevet : acides et métaux en 3e, réaction entre l'acide chlorhydrique et les métaux animée atome par atome, tests du dihydrogène et des ions, QCM, exercices corrigés et sujet type brevet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acides et métaux · Le Labo du Brevet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* Layout: carnet de labo — bande d'en-tête avec tuile "tableau périodique", sections empilées sur une colonne de lecture, laboratoires interactifs en panneaux pleine largeur */
+:root{
+  --paper:#f3f6fb; --card:#ffffff; --ink:#132039; --muted:#5a6680; --line:#dbe2ee;
+  --accent:#0d6f96; --accent-soft:#e1f0f6; --hero:#132039; --hero-ink:#eef3fb;
+  --proton:#d1495b; --neutron:#8b95a8; --electron:#2f64d6; --good:#1d8657; --bad:#c2410c;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0d1322; --card:#141c2f; --ink:#e6ecf7; --muted:#9ba7c0; --line:#253049;
+  --accent:#53b6dc; --accent-soft:#16304a; --hero:#0a1020; --hero-ink:#eef3fb;
+  --proton:#f07082; --neutron:#a5aec0; --electron:#7aa2ff; --good:#4cc38a; --bad:#fb8a52; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0d1322; --card:#141c2f; --ink:#e6ecf7; --muted:#9ba7c0; --line:#253049;
+  --accent:#53b6dc; --accent-soft:#16304a; --hero:#0a1020; --hero-ink:#eef3fb;
+  --proton:#f07082; --neutron:#a5aec0; --electron:#7aa2ff; --good:#4cc38a; --bad:#fb8a52; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hero)}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0}
+sup,sub{font-size:.7em;line-height:0}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* En-tête */
+header.hero{background:var(--hero);color:var(--hero-ink)}
+header.hero .wrap{padding-block:28px 34px;display:grid;gap:22px}
+.brand{display:flex;align-items:center;gap:14px}
+.tile{width:62px;height:62px;border:2px solid var(--hero-ink);border-radius:4px;display:grid;grid-template-rows:auto 1fr auto;padding:4px 6px;flex:none}
+.tile .z{font:600 .62rem var(--f-mono)}
+.tile .s{font:800 1.55rem/1 var(--f-display);align-self:center}
+.tile .n{font:400 .5rem var(--f-mono);letter-spacing:.05em;text-transform:uppercase;opacity:.8}
+.brand-name{font:800 1.5rem/1.1 var(--f-display)}
+.brand-sub{font-size:.9rem;opacity:.75}
+.hero h1{font-size:clamp(2.1rem,7vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:#7fd3f0}
+.hero .lede{max-width:60ch;opacity:.85}
+.chapters{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chapters li{font-size:.82rem;padding:5px 11px;border-radius:999px;border:1px solid rgba(238,243,251,.3);opacity:.6}
+.chapters li:has(a){opacity:1}
+.chapters a{color:inherit;text-decoration:none}
+.chapters a:hover{text-decoration:underline}
+.chapters li.on{opacity:1;background:#7fd3f0;color:#0a1020;border-color:#7fd3f0;font-weight:700}
+
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:700;font-size:.92rem;padding:12px 10px;border-bottom:3px solid transparent}
+nav.tabs a:hover{color:var(--ink);border-color:var(--line)}
+
+section{padding-block:48px}
+section+section{border-top:1px solid var(--line)}
+.eyebrow{font:600 .75rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.head{display:grid;gap:8px;margin-bottom:26px;max-width:65ch}
+.head p{color:var(--muted)}
+
+/* Cours */
+.course{display:grid;gap:18px}
+.block{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;display:grid;gap:10px;min-width:0}
+.block ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.key{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.dot{display:inline-block;width:.75em;height:.75em;border-radius:50%;vertical-align:-.05em;margin-right:6px}
+.mono{font-family:var(--f-mono);font-size:.92em}
+
+/* Laboratoire atome */
+.lab{background:var(--card);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+@media (max-width:760px){.lab{grid-template-columns:1fr}}
+.stage{position:relative;border-right:1px solid var(--line);padding:14px;display:grid;gap:8px;min-width:0}
+@media (max-width:760px){.stage{border-right:0;border-bottom:1px solid var(--line)}}
+canvas{width:100%;display:block}
+.caption{font-size:.8rem;color:var(--muted)}
+.panel{padding:18px;display:grid;gap:16px;align-content:start;min-width:0}
+.readout{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.notation{font:800 2.6rem/1 var(--f-display)}
+.status{font-weight:700;padding:3px 10px;border-radius:999px;font-size:.85rem;border:1.5px solid currentColor}
+.status.atom{color:var(--good)} .status.cation{color:var(--proton)} .status.anion{color:var(--electron)}
+.elname{color:var(--muted);font-size:.95rem}
+.ctrls{display:grid;gap:8px}
+.ctrl{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:8px}
+.ctrl label{font-weight:700;display:flex;align-items:center}
+.step{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:1.3rem;line-height:1}
+.step:hover{border-color:var(--accent)}
+.val{min-width:2.4ch;text-align:center;font:600 1.2rem var(--f-mono)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.93rem}
+.facts dt{color:var(--muted)} .facts dd{margin:0;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.explain{font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:.85rem}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.challenge{border-top:1px dashed var(--line);padding-top:14px;display:grid;gap:8px}
+.challenge .goal{font-weight:700}
+.challenge .ok{color:var(--good);font-weight:700}
+
+/* Tests des ions */
+.tests{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+@media (max-width:640px){.tests{grid-template-columns:1fr;justify-items:center}}
+.tests svg{width:150px;height:auto}
+.tests .side{display:grid;gap:12px;min-width:0;width:100%}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 12px;font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.go{background:var(--ink);color:var(--paper);border:0;border-radius:8px;padding:11px 16px;font-weight:700;justify-self:start}
+.go:disabled{opacity:.5;cursor:default}
+.result{min-height:3.2em}
+#drop{transition:transform .7s cubic-bezier(.5,0,1,1),opacity .2s}
+#ppt{transition:opacity 1.2s ease .5s}
+@media (prefers-reduced-motion:reduce){#drop,#ppt{transition:none}}
+
+/* Exercices */
+.exos{display:grid;gap:16px;counter-reset:exo}
+.exo{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;display:grid;gap:10px;min-width:0}
+.exo h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.lvl{font:600 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.exo ol{margin:0;padding-left:1.3em;display:grid;gap:4px}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details .corr{margin-top:10px;display:grid;gap:6px;padding:12px 14px;background:var(--paper);border-radius:8px}
+
+/* QCM */
+.qcm{display:grid;gap:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:8px}
+.q .qt{font-weight:700}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:6px}
+.q label:hover{background:var(--paper)}
+.q input{margin-top:.35em;accent-color:var(--accent)}
+.q .fb{font-size:.92rem}
+.q.right{border-color:var(--good)} .q.wrong{border-color:var(--bad)}
+.fb.r{color:var(--good)} .fb.w{color:var(--bad)}
+.score{font:800 1.3rem var(--f-display)}
+
+/* Brevet */
+.doc{border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--paper);display:grid;gap:8px}
+.doc .lbl{font:600 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pts{font:600 .8rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.qlist{margin:0;padding-left:1.3em;display:grid;gap:8px}
+.qlist li::marker{font-weight:700}
+
+
+/* --- Avis : J'aime + commentaires --- */
+.avis{padding-block:40px;border-top:1px solid var(--line)}
+.avis .box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:14px;max-width:640px}
+.avis h2{font-size:1.5rem}
+.avis .acts{display:flex;gap:10px;flex-wrap:wrap}
+.abtn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:700}
+.abtn svg{width:22px;height:22px}
+.abtn[aria-pressed="true"]{border-color:#d1495b;color:#d1495b}
+.abtn[aria-pressed="true"] .heart{fill:#d1495b}
+.cform{display:grid;gap:10px}
+.cform label{font-weight:700;font-size:.92rem}
+.cform input,.cform textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+.cform textarea{min-height:110px;resize:vertical}
+.cform .note{font-size:.85rem;color:var(--muted)}
+.amsg{font-weight:700;color:var(--good)}
+.amsg.err{color:var(--bad)}
+.fab{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;gap:10px}
+.fab button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.18);display:grid;place-items:center}
+.fab svg{width:24px;height:24px}
+.fab button[aria-pressed="true"]{color:#d1495b;border-color:#d1495b}
+.fab button[aria-pressed="true"] .heart{fill:#d1495b}
+footer .wrap{padding-bottom:84px}
+
+
+/* --- Dans la vie courante --- */
+.vc{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px;align-content:start;min-width:0}
+.vcard .tag{font:600 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.vcard svg{width:100%;max-width:300px;height:auto;justify-self:center;display:block}
+.vcard .btns{display:flex;flex-wrap:wrap;gap:8px}
+.vcard .go.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.vcard .read{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.vcard .big{font:800 2rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+.vc-move{transition:transform 1.2s cubic-bezier(.45,0,.25,1)}
+.vc-fade{transition:opacity .8s,fill .8s}
+.vc-bub{opacity:0}
+.on .vc-bub{animation:vcrise 1.5s linear infinite}
+@keyframes vcrise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-70px);opacity:0}}
+@keyframes vcrub{0%,100%{transform:translateX(0)}50%{transform:translateX(-62px)}}
+.rubbing{animation:vcrub .45s ease-in-out 3}
+.vc-scale{transform-box:fill-box;transform-origin:bottom;transition:transform 3s linear}
+.vc-liq{transition:fill 1s}
+.vc-warn{border-left:4px solid var(--bad);background:var(--paper);padding:12px 16px;border-radius:0 8px 8px 0}
+@media (prefers-reduced-motion:reduce){.vc-move,.vc-fade,.vc-scale,.vc-liq{transition:none}.on .vc-bub{animation:none;opacity:.7}.rubbing{animation:none}}
+
+
+.free{display:flex;gap:12px;align-items:flex-start;max-width:62ch;border:1px solid rgba(238,243,251,.28);border-radius:10px;padding:12px 16px;background:rgba(127,211,240,.08)}
+.free svg{width:22px;height:22px;flex:none;margin-top:2px}
+.free p{margin:0;font-size:.95rem}
+
+footer{background:var(--hero);color:var(--hero-ink)}
+footer .wrap{padding-block:28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.9rem}
+footer span{opacity:.75}
+
+/* --- Chapitre 2 --- */
+.phlab{background:var(--card);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media (max-width:760px){.phlab{grid-template-columns:1fr}}
+.phval{font:800 3.2rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+.scale{position:relative;height:22px;border-radius:6px;background:linear-gradient(90deg,#d7263d 0%,#e8572a 14%,#f08c2e 28%,#f2c230 38%,#b5cf3a 45%,#4caf50 50%,#2a9d8f 58%,#1e9bb5 65%,#2e6fd1 72%,#4b3fa8 82%,#6a2c91 100%)}
+.scale .mk{position:absolute;top:-6px;width:4px;height:34px;background:var(--ink);border-radius:2px;transform:translateX(-50%);transition:left .25s}
+.ticks{display:flex;justify-content:space-between;font:400 .72rem var(--f-mono);color:var(--muted);margin-top:4px}
+.zones{display:grid;grid-template-columns:7fr .001fr 7fr;font:600 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.zones span:last-child{text-align:right}
+input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.verdict{font-weight:700;padding:3px 10px;border-radius:999px;font-size:.85rem;border:1.5px solid currentColor}
+.v-acide{color:#d7263d} .v-neutre{color:var(--good)} .v-basique{color:var(--electron)}
+.counts{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--f-mono);font-size:.9rem}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.minilab{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px;align-content:start;min-width:0}
+.minilab svg{width:100%;max-width:240px;height:auto;justify-self:center;display:block}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.go.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#liq2,#tliq{transition:fill .6s,y .6s,height .6s,opacity .6s}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-150px);opacity:0}}
+.bub{opacity:0}
+.fizz .bub{animation:rise 1.6s linear infinite}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.4)}}
+#flash{transform-box:fill-box;transform-origin:center;opacity:0}
+#flash.on{animation:pop .9s ease-out}
+#nailg{transition:opacity 2.5s}
+#ppt2{transition:opacity 1.2s ease .3s}
+@media (prefers-reduced-motion:reduce){.fizz .bub{animation:none;opacity:.8}#flash.on{animation:none;opacity:1}.scale .mk,#liq2,#tliq,#nailg,#ppt2{transition:none}}
+.picto{width:64px;height:64px;flex:none}
+.row{display:flex;gap:14px;align-items:center}
+.dl-recap{display:inline-flex;align-items:center;gap:10px;justify-self:start;background:#7fd3f0;color:#132039;font-weight:700;text-decoration:none;border-radius:999px;padding:11px 20px}
+.dl-recap:hover{background:#a6e2f6}
+.dl-recap svg{width:20px;height:20px}
+.dl-recap small{font-weight:400;opacity:.8}
+
+/* --- Chapitre acides et métaux --- */
+.am-bubs{fill:none;stroke:var(--muted);stroke-width:1.5}
+.am-bub{opacity:0}
+.fizz .am-bub{animation:amrise 1.5s linear infinite}
+@keyframes amrise{0%{transform:translateY(0);opacity:0}15%{opacity:.95}85%{opacity:.8}100%{transform:translateY(-88px);opacity:0}}
+.am-liq{transition:y .9s ease-out,fill 1.5s}
+.am-metal{transform-box:fill-box;transform-origin:bottom;transition:transform 6s linear}
+.am-match{opacity:0;transform:translate(34px,-18px);transition:transform .6s,opacity .3s}
+.am-match.on{opacity:1;transform:none}
+.am-flash{transform-box:fill-box;transform-origin:center;opacity:0}
+.am-flash.on{animation:pop 1s ease-out .55s both}
+.am-drop{opacity:0}
+.on .am-drop{animation:amdrop .7s ease-in 2}
+@keyframes amdrop{0%{transform:translateY(0);opacity:1}90%{opacity:1}100%{transform:translateY(62px);opacity:0}}
+.am-rain{opacity:0}
+.on .am-rain{animation:amrain .9s linear infinite}
+@keyframes amrain{0%{transform:translateY(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(84px);opacity:0}}
+.am-thin{transform-box:fill-box;transform-origin:bottom;transition:transform 4s linear}
+.am-hole{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform 1.4s ease-out}
+.on .am-hole{transform:scale(1)}
+.am-hand{transform-origin:186px 38px;transition:transform 3s ease-in-out}
+.am-hand.on{transform:rotate(360deg)}
+@media (prefers-reduced-motion:reduce){.am-liq,.am-metal,.am-match,.am-thin,.am-hole,.am-hand{transition:none}.fizz .am-bub{animation:none;opacity:.8}.am-flash.on{animation:none;opacity:1}.on .am-drop{animation:none}.on .am-rain{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <div class="tile" aria-hidden="true"><span class="z">3e</span><span class="s">H₂</span><span class="n">chimie</span></div>
+      <div>
+        <div class="brand-name">Le Labo du Brevet</div>
+        <div class="brand-sub">Cours, animations et exercices de physique-chimie · Prof M. Elamdouni</div>
+      </div>
+    </div>
+    <h1>Acides <em>et</em> métaux</h1>
+    <p class="lede">Voir ce qui se passe quand un acide touche un métal, reconnaître le gaz et les ions formés, et écrire l'équation de la réaction.</p>
+    <div class="free"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#7fd3f0"/></svg><p><strong>Ce site est entièrement gratuit.</strong> Les cours, les animations, les exercices et les sujets type brevet sont en accès libre, sans inscription. Je l'ai créé pour aider mes élèves et leur transmettre un bon savoir scientifique. M. Elamdouni</p></div>
+    <ul class="chapters" aria-label="Chapitres de 3e">
+      <li><a href="index.html">Atomes et ions</a></li>
+      <li><a href="acides-bases.html">Acides et bases</a></li>
+      <li class="on">Acides et métaux</li>
+      <li><a href="transformations-chimiques.html">Transformations chimiques</a></li>
+      <li>Gravitation et poids · bientôt</li>
+      <li>Énergie et puissance · bientôt</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap">
+    <a href="#cours">Résumé de cours</a>
+    <a href="#atomes">Au cœur de la réaction</a>
+    <a href="#labos">Au labo</a>
+    <a href="#vie">Vie courante</a>
+    <a href="#qcm">QCM</a>
+    <a href="#exercices">Exercices</a>
+    <a href="#brevet">Type brevet</a>
+  </div>
+</nav>
+
+<main>
+<section id="cours"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Résumé de cours</div>
+    <h2>L'essentiel à retenir</h2>
+    <p>Tout le chapitre en une page.</p>
+  </div>
+  <div class="course">
+    <div class="grid2">
+      <div class="block">
+        <h3>1. Ce qu'on observe</h3>
+        <p>L'acide chlorhydrique contient des ions <strong>H<sup>+</sup></strong> et des ions <strong>Cl<sup>−</sup></strong>. Quand on le verse sur du fer, du zinc ou de l'aluminium :</p>
+        <ul>
+          <li>des bulles apparaissent : un <strong>gaz</strong> se dégage ;</li>
+          <li>le métal est <strong>attaqué</strong> et disparaît peu à peu ;</li>
+          <li>le tube chauffe un peu.</li>
+        </ul>
+        <p class="key">De nouvelles espèces se forment : c'est une <strong>transformation chimique</strong>.</p>
+      </div>
+      <div class="block">
+        <h3>2. Le gaz : le dihydrogène</h3>
+        <p>On approche une flamme de l'ouverture du tube : on entend une petite <strong>détonation</strong>. Le gaz est du <strong>dihydrogène H<sub>2</sub></strong>.</p>
+        <p>Le dihydrogène est très <strong>inflammable</strong> : on travaille avec de petites quantités, dans une pièce aérée.</p>
+      </div>
+    </div>
+    <div class="block">
+      <h3>3. Tous les métaux ne réagissent pas</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Métal</th><th>Acide chlorhydrique</th><th>Ion formé</th><th>Avec la soude</th></tr></thead>
+        <tbody>
+          <tr><td>Fer (Fe)</td><td>Réagit</td><td class="mono">Fe<sup>2+</sup></td><td>Précipité vert</td></tr>
+          <tr><td>Zinc (Zn)</td><td>Réagit</td><td class="mono">Zn<sup>2+</sup></td><td>Précipité blanc</td></tr>
+          <tr><td>Aluminium (Al)</td><td>Réagit</td><td class="mono">Al<sup>3+</sup></td><td>Précipité blanc</td></tr>
+          <tr><td>Cuivre (Cu)</td><td>Ne réagit pas</td><td>Aucun</td><td>Rien à tester</td></tr>
+          <tr><td>Argent (Ag), or (Au)</td><td>Ne réagissent pas</td><td>Aucun</td><td>Rien à tester</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="grid2">
+      <div class="block">
+        <h3>4. Le bilan et l'équation</h3>
+        <p>Acide chlorhydrique + fer → dihydrogène + chlorure de fer II</p>
+        <p class="key">Fe + 2 H<sup>+</sup> → Fe<sup>2+</sup> + H<sub>2</sub></p>
+        <p class="key">Zn + 2 H<sup>+</sup> → Zn<sup>2+</sup> + H<sub>2</sub></p>
+        <p class="key">2 Al + 6 H<sup>+</sup> → 2 Al<sup>3+</sup> + 3 H<sub>2</sub></p>
+        <p>Les ions Cl<sup>−</sup> sont <strong>spectateurs</strong> : ils sont là avant et après, on ne les écrit pas.</p>
+      </div>
+      <div class="block">
+        <h3>5. Ce qui se conserve, ce qui change</h3>
+        <ul>
+          <li>Les <strong>atomes</strong> se conservent : autant de chaque sorte avant et après.</li>
+          <li>La <strong>charge électrique</strong> se conserve aussi : 2 charges + avant, 2 charges + après.</li>
+          <li>Des ions H<sup>+</sup> sont consommés : la solution devient moins acide, donc le <strong>pH augmente</strong>.</li>
+        </ul>
+        <p>L'atome de métal <strong>perd des électrons</strong>, les ions H<sup>+</sup> les <strong>gagnent</strong>.</p>
+      </div>
+    </div>
+    <div class="block">
+      <h3>6. Sécurité</h3>
+      <div class="row">
+        <svg class="picto" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="10" width="44" height="44" transform="rotate(45 32 32)" fill="#fff" stroke="#d7263d" stroke-width="4"/><path d="M22 28h8l-2 8h-4zM34 26h8l-2 8h-4z" fill="#132039"/><path d="M20 42h24" stroke="#132039" stroke-width="3"/></svg>
+        <p>L'acide chlorhydrique est <strong>corrosif</strong> : lunettes, gants et blouse. On ne le garde jamais dans un récipient en fer, en zinc ou en aluminium : on choisit du <strong>verre</strong> ou du <strong>plastique</strong>. Ces expériences se font au collège avec le professeur, pas à la maison.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="atomes"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Animation interactive</div>
+    <h2>Au cœur de la réaction</h2>
+    <p>Choisis un métal, puis lance la réaction. Suis les électrons : ils quittent le métal et rejoignent les ions H<sup>+</sup>.</p>
+  </div>
+  <div class="phlab">
+    <div class="stage">
+      <canvas id="cvm" role="img" aria-label="Bécher d'acide chlorhydrique contenant un morceau de métal, vu à l'échelle des atomes"></canvas>
+      <p class="caption">Modèle simplifié : les molécules d'eau ne sont pas dessinées et les tailles ne sont pas à l'échelle.</p>
+    </div>
+    <div class="panel">
+      <div class="seg" id="mseg" role="group" aria-label="Choisir le métal"></div>
+      <p class="key" id="meq"></p>
+      <div class="btns"><button type="button" class="go" id="mgo">Lancer</button><button type="button" class="go alt" id="mstep">Une étape</button><button type="button" class="go alt" id="mres">Recommencer</button></div>
+      <p class="explain" id="mtx" aria-live="polite"></p>
+      <dl class="facts" style="margin:0">
+        <dt><span class="dot" style="background:#d7263d"></span>Ions H<sup>+</sup></dt><dd id="cH"></dd>
+        <dt><span class="dot" style="background:#8b95a8"></span>Ions Cl<sup>−</sup> (spectateurs)</dt><dd id="cCl"></dd>
+        <dt><span class="dot" id="cMd"></span>Ions <span id="cMn"></span></dt><dd id="cM"></dd>
+        <dt><span class="dot" style="background:#fff;border:1.5px solid #5a6680"></span>Molécules H<sub>2</sub> formées</dt><dd id="cG"></dd>
+        <dt><span class="dot" style="background:var(--electron)"></span>Charge de la solution</dt><dd id="cQ"></dd>
+      </dl>
+    </div>
+  </div>
+</div></section>
+
+<section id="labos"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Expériences virtuelles</div>
+    <h2>Au labo</h2>
+    <p>Compare quatre métaux, puis identifie le dihydrogène et l'ion formés.</p>
+  </div>
+  <div class="mini">
+    <div class="minilab">
+      <h3>Quels métaux sont attaqués ?</h3>
+      <svg id="t4" style="max-width:420px" viewBox="0 0 400 230" role="img" aria-label="Quatre tubes à essai contenant du fer, du zinc, de l'aluminium et du cuivre"></svg>
+      <p class="explain" id="t4x" aria-live="polite"></p>
+      <div class="btns"><button type="button" class="go" id="t4go">Verser l'acide dans les 4 tubes</button><button type="button" class="go alt" id="t4res">Recommencer</button></div>
+    </div>
+    <div class="minilab">
+      <h3>Identifier le dihydrogène et l'ion formé</h3>
+      <div class="seg" id="iseg" role="group" aria-label="Métal du tube"></div>
+      <svg viewBox="0 0 200 250" role="img" aria-label="Tube à essai où le métal réagit avec l'acide">
+        <defs><clipPath id="itc"><path d="M75 60 V205 a25 25 0 0 0 50 0 V60 Z"/></clipPath></defs>
+        <g clip-path="url(#itc)">
+          <rect id="iliq" class="am-liq" x="70" y="235" width="60" height="120" fill="#dfe9f2" opacity=".6"/>
+          <g id="imet" class="vc-fade"><rect x="84" y="206" width="32" height="10" rx="3"/><rect x="90" y="196" width="22" height="10" rx="3"/><rect x="88" y="216" width="24" height="8" rx="3"/></g>
+          <g id="ippt" class="vc-fade" opacity="0" stroke-width="1.5"><ellipse cx="100" cy="208" rx="27" ry="20"/><circle cx="87" cy="186" r="7"/><circle cx="110" cy="182" r="8"/><circle cx="99" cy="168" r="5"/></g>
+          <g id="ibub" class="am-bubs"></g>
+        </g>
+        <path d="M75 60 V205 a25 25 0 0 0 50 0 V60" fill="none" stroke="var(--ink)" stroke-width="3"/>
+        <path d="M68 60 H132" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+        <g id="imatch" class="am-match"><path d="M176 22 L122 50" stroke="#b07a3a" stroke-width="4" stroke-linecap="round"/><path d="M122 50 q-8 -6 -2 -16 q2 8 8 6 q-2 6 -6 10z" fill="#f08c2e"/></g>
+        <g id="iflash" class="am-flash"><circle cx="100" cy="46" r="24" fill="#f2c230" opacity=".9"/><text x="100" y="51" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="15" fill="#132039">POP !</text></g>
+        <g id="idrop" class="vc-fade" opacity="0"><path d="M93 2 h14 v12 h-14z" fill="#d1495b"/><path d="M95 14 h10 v18 l-4 10 h-2 l-4 -10z" fill="none" stroke="var(--ink)" stroke-width="2"/></g>
+        <g id="idrops" fill="var(--electron)"><circle class="am-drop" cx="100" cy="46" r="3.5"/><circle class="am-drop" cx="100" cy="46" r="3.5" style="animation-delay:.35s"/><circle class="am-drop" cx="100" cy="46" r="3.5" style="animation-delay:.7s"/></g>
+      </svg>
+      <p class="explain" id="itx" aria-live="polite"></p>
+      <div class="btns">
+        <button type="button" class="go" id="i1">1. Verser l'acide</button>
+        <button type="button" class="go" id="i2" disabled>2. Approcher une flamme</button>
+        <button type="button" class="go" id="i3" disabled>3. Ajouter de la soude</button>
+        <button type="button" class="go alt" id="ires">Recommencer</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="vie"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Dans la vie courante</div>
+    <h2>Quand un acide rencontre un métal</h2>
+    <p>Sur les toits, dans le frigo, dans les placards : la même réaction, en plus lent.</p>
+  </div>
+  <div class="vc">
+    <article class="vcard">
+      <span class="tag">Dans la ville</span>
+      <h3>La pluie acide et le toit en zinc</h3>
+      <svg viewBox="0 0 220 210" role="img" aria-label="Pluie acide tombant sur une plaque de zinc">
+        <path transform="translate(24 22) scale(.78)" d="M60 52 a22 22 0 0 1 8 -42 a30 30 0 0 1 56 -2 a24 24 0 0 1 34 44 Z" fill="var(--neutron)" opacity=".75"/>
+        <g id="prain" stroke="#1e9bb5" stroke-width="3" stroke-linecap="round"></g>
+        <rect id="pzn" class="am-thin" x="30" y="150" width="160" height="26" fill="#9fb0c3" stroke="var(--ink)" stroke-width="1.5"/>
+        <rect x="30" y="176" width="160" height="16" fill="#b07a3a"/>
+        <text x="110" y="206" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">zinc sur charpente en bois</text>
+      </svg>
+      <p class="explain" id="px" aria-live="polite"></p>
+      <div class="btns"><button type="button" class="go" id="pgo">Faire passer les années</button><button type="button" class="go alt" id="pres">Recommencer</button></div>
+      <details><summary>Le lien avec le cours</summary><div class="corr">
+        <p>La pluie est toujours un peu acide (pH environ 5,6). Avec la pollution de l'air, son pH peut descendre vers 4 : elle contient alors bien plus d'ions H<sup>+</sup>.</p>
+        <p>Ces ions attaquent le zinc, qui passe dans l'eau sous forme d'ions <strong>Zn<sup>2+</sup></strong>. C'est très lent, car la pluie est beaucoup moins acide que l'acide du labo. L'usure est exagérée sur le dessin.</p>
+      </div></details>
+    </article>
+
+    <article class="vcard">
+      <span class="tag">Dans le frigo</span>
+      <h3>Le citron et le papier aluminium</h3>
+      <svg viewBox="0 0 220 210" role="img" aria-label="Plat de citron recouvert de papier aluminium">
+        <path d="M30 110 H190 L174 180 a10 10 0 0 1 -10 8 H56 a10 10 0 0 1 -10 -8 Z" fill="var(--accent-soft)" stroke="var(--ink)" stroke-width="3"/>
+        <g stroke="#c9a21a" stroke-width="3" fill="#f7df6b"><circle cx="78" cy="128" r="22"/><circle cx="126" cy="130" r="22"/><circle cx="158" cy="126" r="17"/></g>
+        <g stroke="#c9a21a" stroke-width="1.5"><path d="M78 110v36M60 128h36M65 115l26 26M91 115l-26 26M126 112v36M108 130h36M113 117l26 26M139 117l-26 26"/></g>
+        <path d="M20 112 L26 98 L50 102 L74 96 L100 102 L128 96 L152 101 L176 96 L194 99 L200 112 L190 107 L170 104 L150 108 L126 104 L100 109 L74 104 L50 109 L32 106 Z" fill="#c3ccd6" stroke="#7d8798" stroke-width="1.5"/>
+        <g id="aholes" fill="var(--card)" stroke="#7d8798"><ellipse class="am-hole" cx="72" cy="101" rx="7" ry="4.5"/><ellipse class="am-hole" cx="124" cy="101" rx="9" ry="5" style="transition-delay:.7s"/><ellipse class="am-hole" cx="156" cy="103" rx="6" ry="4" style="transition-delay:1.3s"/></g>
+        <g><circle cx="186" cy="38" r="24" fill="none" stroke="var(--ink)" stroke-width="3"/><path id="ahand" class="am-hand" d="M186 38 V21" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/></g>
+      </svg>
+      <p class="explain" id="ax" aria-live="polite"></p>
+      <div class="btns"><button type="button" class="go" id="ago">Attendre une nuit</button><button type="button" class="go alt" id="ares">Recommencer</button></div>
+      <details><summary>Le lien avec le cours</summary><div class="corr">
+        <p>Le citron est acide (pH environ 2,4). Ses ions H<sup>+</sup> attaquent l'aluminium, qui passe dans l'aliment sous forme d'ions <strong>Al<sup>3+</sup></strong>.</p>
+        <p>Pour le citron, la tomate ou le vinaigre, choisis plutôt une boîte en <strong>verre</strong> ou en plastique alimentaire.</p>
+      </div></details>
+    </article>
+
+    <article class="vcard">
+      <span class="tag">Dans le placard</span>
+      <h3>Le vernis des boîtes de conserve</h3>
+      <div class="seg" id="cseg" role="group" aria-label="Boîte avec ou sans vernis"><button type="button" aria-pressed="true">Sans vernis</button><button type="button" aria-pressed="false">Avec vernis</button></div>
+      <svg viewBox="0 0 220 200" role="img" aria-label="Coupe d'une boîte de conserve contenant de la sauce tomate">
+        <rect x="40" y="30" width="140" height="150" fill="#d94f3a" opacity=".8"/>
+        <path d="M36 24 V186 H184 V24" fill="none" stroke="#7b8494" stroke-width="10"/>
+        <path id="cvern" d="M43 24 V179 H177 V24" fill="none" stroke="#f2c230" stroke-width="4" opacity="0" class="vc-fade"/>
+        <g id="cpits" fill="#d94f3a"><circle class="am-hole" cx="39" cy="70" r="6"/><circle class="am-hole" cx="39" cy="128" r="7" style="transition-delay:.5s"/><circle class="am-hole" cx="181" cy="94" r="7" style="transition-delay:.9s"/><circle class="am-hole" cx="92" cy="183" r="6" style="transition-delay:1.3s"/></g>
+        <g id="cions"></g>
+      </svg>
+      <p class="explain" id="cx" aria-live="polite"></p>
+      <details><summary>Le lien avec le cours</summary><div class="corr">
+        <p>La boîte est en acier, qui contient surtout du <strong>fer</strong>, et la sauce tomate est acide (pH environ 4). Sans protection, les ions H<sup>+</sup> attaqueraient le métal en formant des ions Fe<sup>2+</sup> et du dihydrogène.</p>
+        <p>Le <strong>vernis</strong> empêche le contact entre l'acide et le métal : pas de contact, pas de réaction. Une boîte gonflée ou abîmée ne se mange pas, on la jette.</p>
+      </div></details>
+    </article>
+  </div>
+</div></section>
+
+<section id="qcm"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Auto-évaluation</div>
+    <h2>QCM : as-tu compris ?</h2>
+    <p>Six questions, une seule bonne réponse à chaque fois.</p>
+  </div>
+  <form class="qcm" id="qform"></form>
+</div></section>
+
+<section id="exercices"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Série d'exercices</div>
+    <h2>Je m'entraîne</h2>
+    <p>Du plus simple au plus difficile. Cherche d'abord, puis ouvre la correction.</p>
+  </div>
+  <div class="exos">
+    <article class="exo">
+      <h3>Exercice 1 · Réagit ou ne réagit pas ? <span class="lvl">Facile</span></h3>
+      <p>On verse de l'acide chlorhydrique sur cinq objets : un clou en fer, un fil de cuivre, une plaque de zinc, une bague en or, une feuille d'aluminium.</p>
+      <ol>
+        <li>Pour quels objets observe-t-on des bulles ?</li>
+        <li>Quel gaz se dégage ? Comment le prouver ?</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="corr">
+        <p>1. Le <strong>clou en fer</strong>, la <strong>plaque de zinc</strong> et la <strong>feuille d'aluminium</strong>. Le cuivre et l'or ne réagissent pas.</p>
+        <p>2. Du <strong>dihydrogène H<sub>2</sub></strong> : il produit une petite détonation au contact d'une flamme.</p>
+      </div></details>
+    </article>
+
+    <article class="exo">
+      <h3>Exercice 2 · Réactifs et produits <span class="lvl">Facile</span></h3>
+      <p>Équation de la réaction : Zn + 2 H<sup>+</sup> → Zn<sup>2+</sup> + H<sub>2</sub></p>
+      <ol>
+        <li>Donne le nom ou la formule des deux réactifs.</li>
+        <li>Donne le nom ou la formule des deux produits.</li>
+        <li>L'acide chlorhydrique contient aussi des ions Cl<sup>−</sup>. Pourquoi ne sont-ils pas dans l'équation ?</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="corr">
+        <p>1. Le <strong>zinc Zn</strong> et les <strong>ions H<sup>+</sup></strong>.</p>
+        <p>2. Les <strong>ions zinc Zn<sup>2+</sup></strong> et le <strong>dihydrogène H<sub>2</sub></strong>.</p>
+        <p>3. Ce sont des ions <strong>spectateurs</strong> : ils ne participent pas à la réaction.</p>
+      </div></details>
+    </article>
+
+    <article class="exo">
+      <h3>Exercice 3 · Vérifier une équation <span class="lvl">Moyen</span></h3>
+      <p>Trois élèves écrivent l'équation de la réaction entre le fer et l'acide :</p>
+      <ul>
+        <li>Adam : Fe + H<sup>+</sup> → Fe<sup>2+</sup> + H<sub>2</sub></li>
+        <li>Inès : Fe + 2 H<sup>+</sup> → Fe<sup>2+</sup> + H<sub>2</sub></li>
+        <li>Hugo : Fe + 2 H<sup>+</sup> → Fe + H<sub>2</sub></li>
+      </ul>
+      <ol>
+        <li>Qui a raison ? Vérifie les atomes et les charges.</li>
+        <li>Explique l'erreur des deux autres.</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="corr">
+        <p>1. <strong>Inès</strong>. Atomes : 1 Fe et 2 H de chaque côté. Charges : 2 charges + de chaque côté.</p>
+        <p>2. Adam : 1 H à gauche mais 2 à droite, et 1 charge + à gauche mais 2 à droite. Hugo : les atomes sont conservés, mais pas la charge (2 charges + à gauche, 0 à droite) ; le fer doit devenir Fe<sup>2+</sup>.</p>
+      </div></details>
+    </article>
+
+    <article class="exo">
+      <h3>Exercice 4 · La masse qui diminue <span class="lvl">Moyen</span></h3>
+      <p>Yanis pose sur une balance un bécher ouvert contenant de l'acide chlorhydrique et du zinc. Au début, la balance affiche 152,40 g. À la fin de la réaction, elle affiche 152,34 g.</p>
+      <ol>
+        <li>Calcule la diminution de masse.</li>
+        <li>Yanis pense que la masse ne se conserve pas. Explique son erreur.</li>
+        <li>Comment évolue le pH pendant la réaction ?</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="corr">
+        <p>1. 152,40 − 152,34 = <strong>0,06 g</strong>.</p>
+        <p>2. La masse se conserve, mais le bécher est ouvert : les 0,06 g correspondent au <strong>dihydrogène</strong> qui s'est échappé dans l'air.</p>
+        <p>3. Des ions H<sup>+</sup> sont consommés : le pH <strong>augmente</strong>.</p>
+      </div></details>
+    </article>
+
+    <article class="exo">
+      <h3>Exercice 5 · Le métal mystère <span class="lvl">Difficile</span></h3>
+      <p>Une poudre grise est soit du fer, soit du zinc. Sarah verse de l'acide chlorhydrique dessus : un gaz se dégage. Elle ajoute ensuite de la soude à la solution obtenue : un précipité vert apparaît.</p>
+      <ol>
+        <li>Le dégagement gazeux suffit-il à identifier le métal ?</li>
+        <li>Quel ion le test à la soude met-il en évidence ? Quel est le métal ?</li>
+        <li>Écris l'équation de la réaction entre ce métal et l'acide.</li>
+        <li>Combien d'électrons chaque atome de ce métal a-t-il perdus ?</li>
+      </ol>
+      <details><summary>Voir la correction</summary><div class="corr">
+        <p>1. Non : le fer et le zinc dégagent tous les deux du dihydrogène.</p>
+        <p>2. Le précipité vert révèle l'ion <strong>fer II Fe<sup>2+</sup></strong> : le métal est du <strong>fer</strong>. Avec le zinc, le précipité serait blanc.</p>
+        <p>3. Fe + 2 H<sup>+</sup> → Fe<sup>2+</sup> + H<sub>2</sub></p>
+        <p>4. L'atome Fe est neutre et devient Fe<sup>2+</sup> : il a perdu <strong>2 électrons</strong>.</p>
+      </div></details>
+    </article>
+  </div>
+</div></section>
+
+<section id="brevet"><div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Sujet type brevet · 12 points</div>
+    <h2>Le détartrant et le seau en zinc</h2>
+    <p>Exercice inédit dans l'esprit du brevet. Conditions réelles : 20 minutes, calculatrice autorisée.</p>
+  </div>
+  <div class="block" style="gap:16px">
+    <p>Pour nettoyer une terrasse, Karim verse un détartrant dans un seau recouvert de zinc. Aussitôt, des bulles apparaissent à la surface du métal. Il vide le seau et cherche à comprendre.</p>
+    <div class="doc">
+      <div class="lbl">Document 1 · Étiquette du détartrant</div>
+      <p>Contient de l'acide chlorhydrique (ions H<sup>+</sup> et Cl<sup>−</sup>). pH = 1. Produit corrosif. Ne pas utiliser sur les métaux.</p>
+    </div>
+    <div class="doc">
+      <div class="lbl">Document 2 · Tests à la soude</div>
+      <div class="tbl"><table>
+        <thead><tr><th>Ion testé</th><th>Précipité</th></tr></thead>
+        <tbody><tr><td>Cuivre Cu<sup>2+</sup></td><td>Bleu</td></tr><tr><td>Fer II Fe<sup>2+</sup></td><td>Vert</td></tr><tr><td>Fer III Fe<sup>3+</sup></td><td>Rouille</td></tr><tr><td>Zinc Zn<sup>2+</sup></td><td>Blanc</td></tr></tbody>
+      </table></div>
+    </div>
+    <div class="doc">
+      <div class="lbl">Document 3 · Masse de gaz produite</div>
+      <p>Quand 6,5 g de zinc réagissent entièrement avec l'acide, il se forme 0,2 g de dihydrogène. La masse de dihydrogène est proportionnelle à la masse de zinc.</p>
+    </div>
+    <ol class="qlist">
+      <li>Le détartrant est-il acide, neutre ou basique ? Quels ions y sont majoritaires entre H<sup>+</sup> et HO<sup>−</sup> ? <span class="pts">(2 pts)</span></li>
+      <li>Nomme le gaz qui se dégage et décris le test qui permet de l'identifier. <span class="pts">(2 pts)</span></li>
+      <li>Au laboratoire, on ajoute de la soude au liquide du seau : un précipité blanc se forme. Quel ion est présent ? D'où vient-il ? <span class="pts">(2 pts)</span></li>
+      <li>L'équation est Zn + 2 H<sup>+</sup> → Zn<sup>2+</sup> + H<sub>2</sub>. Montre que les atomes et la charge électrique sont conservés. <span class="pts">(2 pts)</span></li>
+      <li>L'acide a attaqué 26 g de zinc. Calcule la masse de dihydrogène formée. <span class="pts">(2 pts)</span></li>
+      <li>Karim peut choisir un autre seau : en fer, en aluminium ou en plastique. Lequel lui conseilles-tu ? Pourquoi ? <span class="pts">(2 pts)</span></li>
+    </ol>
+    <details><summary>Voir la correction et le barème</summary><div class="corr">
+      <p><strong>1.</strong> pH = 1 &lt; 7 : le détartrant est <strong>acide</strong> (1 pt). Les ions H<sup>+</sup> sont majoritaires (1 pt).</p>
+      <p><strong>2.</strong> Le gaz est du <strong>dihydrogène</strong> (1 pt). On approche une flamme : il produit une petite détonation (1 pt).</p>
+      <p><strong>3.</strong> L'ion <strong>zinc Zn<sup>2+</sup></strong> (1 pt). Il vient du zinc du seau, attaqué par l'acide (1 pt).</p>
+      <p><strong>4.</strong> Atomes : 1 Zn et 2 H avant, 1 Zn et 2 H après (1 pt). Charges : 2 charges + avant, 2 charges + après (1 pt).</p>
+      <p><strong>5.</strong> 26 ÷ 6,5 = 4 (1 pt). 4 × 0,2 = <strong>0,8 g</strong> de dihydrogène (1 pt).</p>
+      <p><strong>6.</strong> Le seau en <strong>plastique</strong> (1 pt) : le fer et l'aluminium réagissent avec l'acide chlorhydrique, comme le zinc (1 pt).</p>
+    </div></details>
+  </div>
+</div></section>
+</main>
+
+<section class="avis" id="avis"><div class="wrap">
+  <div class="box">
+    <div class="eyebrow" style="margin:0">Ton avis</div>
+    <h2>Ce chapitre t'a aidé ?</h2>
+    <div class="acts">
+      <button type="button" class="abtn" id="likeBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="heart" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="likeTxt">J'aime</span></button>
+    </div>
+    <form class="cform" name="commentaire" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="cform">
+      <input type="hidden" name="form-name" value="commentaire">
+      <input type="hidden" name="page" value="Acides et métaux">
+      <p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
+      <label for="cprenom">Ton prénom (facultatif)</label>
+      <input id="cprenom" name="prenom" maxlength="40" autocomplete="off">
+      <label for="cmsg">Ton commentaire ou ta question</label>
+      <textarea id="cmsg" name="message" maxlength="800" required></textarea>
+      <p class="note">Ton message est envoyé au professeur, il n'est pas publié sur le site. N'écris ni ton nom complet, ni ton adresse, ni ton numéro.</p>
+      <button class="go" type="submit" style="justify-self:start">Envoyer</button>
+      <p class="amsg" id="cstate" role="status"></p>
+    </form>
+  </div>
+  <form name="jaime" method="POST" data-netlify="true" hidden><input type="hidden" name="form-name" value="jaime"><input type="hidden" name="page" value="Acides et métaux"></form>
+</div></section>
+<div class="fab" aria-label="Réagir">
+  <button type="button" id="fabLike" aria-pressed="false" aria-label="J'aime ce chapitre"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="heart" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+  <button type="button" id="fabCom" aria-label="Laisser un commentaire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+</div>
+
+<footer><div class="wrap">
+  <strong>Le Labo du Brevet</strong>
+  <span>© 2026 M. Elamdouni · Professeur de physique-chimie · Collège</span>
+</div></footer>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const svg=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const press=(box,b)=>[...box.children].forEach(x=>x.setAttribute("aria-pressed",x===b));
+function bubbles(g,x,y,w,n,dur){g.innerHTML="";for(let i=0;i<n;i++)svg(g,"circle",{class:"am-bub",cx:x+w*((i*.618)%1),cy:y-(i%3)*3,r:1.8+(i%3)*.8,style:`animation-delay:${(i*dur/n).toFixed(2)}s;animation-duration:${dur}s`})}
+
+/* ---------- Au cœur de la réaction ---------- */
+/* n atomes de métal réagissent avec h ions H+ à chaque étape */
+const MET={
+ Fe:{nom:"Fer",le:"le fer",un:"de fer",fill:"#7b8290",ion:"#3f8a3a",z:2,n:1,h:2,eq:"Fe + 2 H<sup>+</sup> → Fe<sup>2+</sup> + H<sub>2</sub>"},
+ Zn:{nom:"Zinc",le:"le zinc",un:"de zinc",fill:"#8fa3b8",ion:"#7c5cc4",z:2,n:1,h:2,eq:"Zn + 2 H<sup>+</sup> → Zn<sup>2+</sup> + H<sub>2</sub>"},
+ Al:{nom:"Aluminium",le:"l'aluminium",un:"d'aluminium",fill:"#b4bfcc",ion:"#b8690f",z:3,n:2,h:6,eq:"2 Al + 6 H<sup>+</sup> → 2 Al<sup>3+</sup> + 3 H<sub>2</sub>"},
+ Cu:{nom:"Cuivre",le:"le cuivre",un:"de cuivre",fill:"#c9793f",ion:"#2f64d6",z:2,n:0,h:0,eq:"Cu + H<sup>+</sup> → pas de réaction"}
+};
+const VW=400,VH=380,TOP=20,BOT=366,LIQ=66,FX0=46,FX1=354,FY0=82,FY1=234,RI=12,RM=17,NB=12;
+const ORDER=[3,5,1,6,0,4,2,7];
+const cv=$("cvm"),cx=cv.getContext("2d");
+let col={},key="Fe",M=MET.Fe,H,Cl,ions,atoms,gas,ev,run=false,steps,formed,last=0,cuT=0;
+const rnd=(a,b)=>a+Math.random()*(b-a),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,lerp=(a,b,t)=>a+(b-a)*t;
+function free(x,y){const a=rnd(0,6.28);return{x:x??rnd(FX0,FX1),y:y??rnd(FY0,FY1),vx:Math.cos(a)*26,vy:Math.sin(a)*26}}
+function reset(){
+  M=MET[key];run=false;ev=null;steps=0;formed=0;cuT=0;gas=[];ions=[];H=[];Cl=[];atoms=[];
+  for(let i=0;i<2*NB;i++){const c=i%6,r=Math.floor(i/6);(i%2===r%2?H:Cl).push(free(FX0+14+c*56,FY0+12+r*42))}
+  for(let r=0;r<3;r++)for(let c=0;c<8;c++)atoms.push({x:74+c*36,y:276+r*36,top:r===0?ORDER.indexOf(c):99,on:true});
+  $("meq").innerHTML=M.eq;$("mgo").textContent="Lancer";$("mgo").disabled=$("mstep").disabled=false;
+  $("mtx").innerHTML="Le morceau "+M.un+" est au fond de l'acide chlorhydrique. Lance la réaction.";
+  $("cMn").innerHTML=key==="Cu"?"cuivre Cu<sup>2+</sup>":M.nom.toLowerCase()+" "+key+"<sup>"+M.z+"+</sup>";$("cMd").style.background=M.ion;
+  counts();draw();
+}
+function counts(){
+  const h=H.length,q=h+ions.length*M.z-Cl.length;
+  $("cH").textContent=h;$("cCl").textContent=Cl.length;$("cM").textContent=ions.length;$("cG").textContent=formed;
+  $("cQ").textContent=`${h} + ${ions.length*M.z} − ${Cl.length} = ${q}`;
+}
+function start(){
+  if(ev||!M.n||H.length<M.h)return;
+  const at=atoms.filter(a=>a.on&&a.top<99).sort((a,b)=>a.top-b.top).slice(0,M.n),hs=[];
+  const pool=H.slice();
+  at.forEach(a=>{for(let k=0;k<M.h/M.n;k++){pool.sort((p,q)=>Math.hypot(p.x-a.x,p.y-a.y)-Math.hypot(q.x-a.x,q.y-a.y));const p=pool.shift(),s=k-(M.h/M.n-1)/2;hs.push({p,a,x0:p.x,y0:p.y,tx:a.x+s*27,ty:a.y-33+Math.abs(s)*3})}});
+  hs.forEach(o=>o.p.busy=true);
+  // paires qui formeront H2
+  for(let i=0;i<hs.length;i+=2){const a=hs[i],b=hs[i+1],mx=(a.tx+b.tx)/2,my=Math.min(a.ty,b.ty)-26;a.gx=mx-8;b.gx=mx+8;a.gy=b.gy=my}
+  ev={at,hs,t:0,phase:0};say(0);
+  if(reduce){finish();draw()}
+}
+const D=[1.3,1.1,.9];
+function say(p){
+  const e=M.z===2?"2 électrons":"3 électrons";
+  $("mtx").innerHTML=[
+   `<strong>1.</strong> ${M.h} ions H<sup>+</sup> s'approchent ${M.n>1?"de "+M.n+" atomes":"d'un atome"} ${M.un}.`,
+   `<strong>2.</strong> ${M.n>1?"Chaque atome":"L'atome"} ${M.un} perd ${e} : les ions H<sup>+</sup> les gagnent.`,
+   `<strong>3.</strong> Les H se groupent par deux en dihydrogène H<sub>2</sub>. Le métal passe en solution sous forme d'ion ${key}<sup>${M.z}+</sup>.`][p];
+}
+function finish(){
+  const E=ev;ev=null;steps++;
+  H=H.filter(p=>!p.busy);
+  E.at.forEach(a=>{a.on=false;const i=free(a.x,a.y-30);i.vy=-30;ions.push(i)});
+  for(let i=0;i<E.hs.length;i+=2){formed++;if(!reduce)gas.push({x:(E.hs[i].gx+E.hs[i+1].gx)/2,y:E.hs[i].gy,w:rnd(0,6)})}
+  counts();
+  if(H.length<M.h){run=false;$("mgo").disabled=$("mstep").disabled=true;$("mgo").textContent="Lancer";
+    $("mtx").innerHTML=`Il n'y a plus d'ions H<sup>+</sup> : la réaction s'arrête, même s'il reste du métal. Le pH a augmenté. Les ions Cl<sup>−</sup> sont toujours ${Cl.length} : ils sont spectateurs.`}
+  else if(reduce)$("mtx").innerHTML=`${M.h} ions H<sup>+</sup> ont gagné les électrons perdus par ${M.n>1?M.n+" atomes":"1 atome"} ${M.un}. Il s'est formé du dihydrogène H<sub>2</sub> et des ions ${key}<sup>${M.z}+</sup>.`;
+  else if(run)start();
+}
+function copper(){
+  cuT=.01;$("mtx").innerHTML="Les ions H<sup>+</sup> touchent le cuivre, mais il ne leur cède pas ses électrons : <strong>aucune réaction</strong>. Pas de gaz, pas d'ion formé.";
+  $("mgo").disabled=$("mstep").disabled=true;if(!reduce)H.forEach((p,i)=>{if(i%2){p.vx*=.4;p.vy=90}});
+}
+$("mgo").onclick=()=>{if(key==="Cu")return copper();if(reduce){while(H.length>=M.h)start();return}
+  run=!run;$("mgo").textContent=run?"Pause":"Continuer";$("mstep").disabled=run;if(run&&!ev)start()};
+$("mstep").onclick=()=>{if(key==="Cu")return copper();if(!ev)start()};
+$("mres").onclick=reset;
+Object.keys(MET).forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=MET[k].nom;b.setAttribute("aria-pressed",k===key);b.onclick=()=>{key=k;press($("mseg"),b);reset()};$("mseg").appendChild(b)});
+
+function tick(dt){
+  const all=[...H,...Cl,...ions].filter(p=>!p.busy),low=cuT?244:FY1;
+  all.forEach(p=>{
+    p.x+=p.vx*dt;p.y+=p.vy*dt;
+    if(p.x<FX0){p.x=FX0;p.vx=Math.abs(p.vx)}if(p.x>FX1){p.x=FX1;p.vx=-Math.abs(p.vx)}
+    if(p.y<FY0){p.y=FY0;p.vy=Math.abs(p.vy)}if(p.y>low){p.y+=(low-p.y)*Math.min(1,dt*6);p.vy=-Math.abs(p.vy)}
+    const s=Math.hypot(p.vx,p.vy)||1,f=1+((26-s)/s)*Math.min(1,dt*.6);p.vx*=f;p.vy*=f;
+  });
+  for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const a=all[i],b=all[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,m=2*RI+3-d;if(m>0){const ux=dx/d*m*.5*Math.min(1,dt*8),uy=dy/d*m*.5*Math.min(1,dt*8);a.x-=ux;a.y-=uy;b.x+=ux;b.y+=uy}}
+  gas.forEach(g=>{g.y-=70*dt;g.w+=dt*4});gas=gas.filter(g=>g.y>-20);
+  if(ev){ev.t+=dt/D[ev.phase];if(ev.t>=1){ev.t=0;ev.phase++;if(ev.phase>2)finish();else say(ev.phase)}}
+}
+function ball(x,y,r,fill,txt,tc,stroke){
+  cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=fill;cx.fill();if(stroke){cx.strokeStyle=stroke;cx.lineWidth=1.5;cx.stroke()}
+  if(txt){cx.fillStyle=tc||"#fff";cx.font=`700 ${txt.length>3?r*.72:r*.86}px "JetBrains Mono", monospace`;cx.fillText(txt,x,y+.5)}
+}
+const SUP=z=>z===3?"³⁺":"²⁺";
+const molH=(x,y)=>{ball(x-8,y,10,"#fff","H","#132039","#5a6680");ball(x+8,y,10,"#fff","H","#132039","#5a6680")};
+function draw(){
+  cx.clearRect(0,0,VW,VH);cx.textAlign="center";cx.textBaseline="middle";
+  const body=t=>{cx.beginPath();cx.moveTo(30,t);cx.lineTo(30,BOT-12);cx.quadraticCurveTo(30,BOT,42,BOT);cx.lineTo(358,BOT);cx.quadraticCurveTo(370,BOT,370,BOT-12);cx.lineTo(370,t)};
+  body(LIQ);cx.closePath();cx.fillStyle="rgba(127,190,225,.2)";cx.fill();
+  body(TOP);cx.strokeStyle=col.ink;cx.lineWidth=3;cx.stroke();
+  cx.beginPath();cx.moveTo(22,TOP);cx.lineTo(38,TOP);cx.moveTo(362,TOP);cx.lineTo(378,TOP);cx.stroke();
+  const p=ev?ev.phase:-1,t=ev?ease(Math.min(1,ev.t)):0;
+  atoms.forEach(a=>{if(!a.on)return;const act=ev&&ev.at.includes(a);
+    if(act&&p===2)ball(a.x,a.y-30*t,lerp(RM,RI+2,t),M.ion,key+SUP(M.z));
+    else ball(a.x,a.y,RM,M.fill,key,"#132039",act?col.ink:"rgba(19,32,57,.35)")});
+  Cl.forEach(q=>ball(q.x,q.y,RI,"#8b95a8","Cl⁻","#132039"));
+  H.forEach(q=>{if(!q.busy)ball(q.x,q.y,RI,"#d7263d","H⁺")});
+  ions.forEach(q=>ball(q.x,q.y,RI+2,M.ion,key+SUP(M.z)));
+  if(ev)ev.hs.forEach(o=>{
+    if(p===0)ball(lerp(o.x0,o.tx,t),lerp(o.y0,o.ty,t),RI,"#d7263d","H⁺");
+    else if(p===1){const done=t>.92;ball(o.tx,o.ty,RI,done?"#fff":"#d7263d",done?"H":"H⁺",done?"#132039":"#fff",done?"#5a6680":null);
+      if(!done){const ex=lerp(o.a.x+(o.tx-o.a.x)*.4,o.tx,t),ey=lerp(o.a.y,o.ty,t);ball(ex,ey,6.5,col.electron,"e⁻","#fff","#fff")}}
+    else ball(lerp(o.tx,o.gx,t),lerp(o.ty,o.gy,t),lerp(RI,10,t),"#fff","H","#132039","#5a6680")});
+  gas.forEach(g=>molH(g.x+Math.sin(g.w)*4,g.y));
+}
+function readCol(){const cs=getComputedStyle(document.documentElement);["ink","electron"].forEach(k=>col[k]=cs.getPropertyValue("--"+k).trim())}
+function size(){const w=Math.max(240,cv.parentElement.clientWidth-28),d=devicePixelRatio||1,W=Math.min(w,480),h=W*VH/VW;cv.style.width=W+"px";cv.style.height=h+"px";cv.style.justifySelf="center";cv.width=W*d;cv.height=h*d;cx.setTransform(d*W/VW,0,0,d*W/VW,0,0)}
+let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+function loop(n){const dt=Math.min(.05,(n-last)/1000||0);last=n;if(vis){tick(dt);draw()}requestAnimationFrame(loop)}
+readCol();size();reset();
+addEventListener("resize",()=>{size();draw()});
+const recol=()=>{readCol();draw()};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",recol);
+new MutationObserver(recol).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+if(!reduce)requestAnimationFrame(loop);
+
+/* ---------- Quatre tubes ---------- */
+const T=[["Fer","#7b8290",7,1.9,.55,0],["Zinc","#8fa3b8",14,1.1,.25,0],["Aluminium","#b4bfcc",9,1.5,.5,2200],["Cuivre","#c9793f",0,1,1,0]],box=$("t4");
+const tubes=T.map(([n,c,nb,dur,,],i)=>{
+  const x=50+i*100,d=svg(box,"defs",{}),cp=svg(d,"clipPath",{id:"t4c"+i});svg(cp,"path",{d:`M${x-22} 22 V168 a22 22 0 0 0 44 0 V22Z`});
+  const g=svg(box,"g",{"clip-path":`url(#t4c${i})`}),liq=svg(g,"rect",{class:"am-liq",x:x-24,y:196,width:48,height:130,fill:"#9cc9e6",opacity:.45});
+  const m=svg(g,"rect",{class:"am-metal",x:x-9,y:128,width:18,height:56,rx:3,fill:c,stroke:"var(--ink)","stroke-width":1});
+  const b=svg(g,"g",{class:"am-bubs"});bubbles(b,x-16,165,32,nb,dur);
+  svg(box,"path",{d:`M${x-22} 22 V168 a22 22 0 0 0 44 0 V22`,fill:"none",stroke:"var(--ink)","stroke-width":3});
+  svg(box,"path",{d:`M${x-28} 22 H${x+28}`,stroke:"var(--ink)","stroke-width":3,"stroke-linecap":"round"});
+  const l=svg(box,"text",{x,y:216,"text-anchor":"middle","font-size":14,"font-weight":700,fill:"var(--ink)","font-family":"Atkinson Hyperlegible, sans-serif"});l.textContent=n;
+  return{liq,m,b};
+});
+let tm=[];const later=(f,ms)=>tm.push(setTimeout(f,reduce?0:ms));
+const T0="Chaque tube contient un morceau de métal. À ton avis, lesquels vont réagir ?";
+function t4reset(){tm.forEach(clearTimeout);tm=[];$("t4go").disabled=false;$("t4x").textContent=T0;tubes.forEach(t=>{t.liq.setAttribute("y",196);t.liq.style.y="196px";t.b.classList.remove("fizz");t.m.style.transition="none";t.m.style.transform="";void t.m.getBoundingClientRect();t.m.style.transition=""})}
+$("t4go").onclick=()=>{
+  $("t4go").disabled=true;tubes.forEach(t=>t.liq.style.y="72px");$("t4x").textContent="Observe bien chaque tube…";
+  T.forEach((d,i)=>{if(d[2])later(()=>{tubes[i].b.classList.add("fizz");tubes[i].m.style.transform=`scale(${d[4]+.2},${d[4]})`},900+d[5])});
+  later(()=>$("t4x").innerHTML="Le zinc réagit vivement, le fer plus lentement. L'aluminium démarre en retard : une fine couche d'oxyde le protège au début. Sur le <strong>cuivre</strong>, rien ne se passe.",5200);
+};
+$("t4res").onclick=t4reset;t4reset();
+
+/* ---------- Identifier les produits ---------- */
+const I={Fe:["Fer","#7b8290","#c7e6b4","#3f8a3a","#2c6428","vert","fer II Fe<sup>2+</sup>"],Zn:["Zinc","#8fa3b8","#dfe9f2","#f7f9fb","#8b95a8","blanc","zinc Zn<sup>2+</sup>"],Al:["Aluminium","#b4bfcc","#dfe9f2","#f7f9fb","#8b95a8","blanc","aluminium Al<sup>3+</sup>"]};
+let ik="Fe",it=[];const il=(f,ms)=>it.push(setTimeout(f,reduce?0:ms)),B=[$("i1"),$("i2"),$("i3")],only=s=>B.forEach((b,i)=>b.disabled=i!==s);
+bubbles($("ibub"),80,205,40,11,1.4);
+function ireset(){it.forEach(clearTimeout);it=[];const d=I[ik];$("iliq").style.y="235px";$("iliq").setAttribute("fill","#dfe9f2");$("imet").setAttribute("fill",d[1]);$("imet").style.opacity=1;$("ippt").style.opacity=0;$("ippt").setAttribute("fill",d[3]);$("ippt").setAttribute("stroke",d[4]);
+  $("ibub").classList.remove("fizz");$("imatch").classList.remove("on");$("iflash").classList.remove("on");$("idrop").style.opacity=0;$("idrops").classList.remove("on");
+  $("itx").textContent="Métal dans le tube : "+d[0].toLowerCase()+". Commence par verser l'acide chlorhydrique.";only(0)}
+B[0].onclick=()=>{const d=I[ik];$("iliq").style.y="110px";only(-1);$("itx").textContent="Des bulles se forment et le métal disparaît peu à peu. Quel est ce gaz ?";
+  il(()=>{$("ibub").classList.add("fizz");$("imet").style.opacity=.3;$("iliq").setAttribute("fill",d[2]);only(1)},900)};
+B[1].onclick=()=>{only(-1);$("imatch").classList.add("on");$("iflash").classList.add("on");
+  il(()=>$("itx").innerHTML="Petite détonation : le gaz est du <strong>dihydrogène H<sub>2</sub></strong>. Cherchons maintenant l'ion formé.",700);il(()=>{$("imatch").classList.remove("on");if(!reduce)$("iflash").classList.remove("on");only(2)},1700)};
+B[2].onclick=()=>{const d=I[ik];only(-1);$("iflash").classList.remove("on");$("ibub").classList.remove("fizz");$("imet").style.opacity=0;$("idrop").style.opacity=1;$("idrops").classList.add("on");
+  il(()=>$("ippt").style.opacity=1,900);
+  il(()=>{$("idrop").style.opacity=0;$("idrops").classList.remove("on");$("itx").innerHTML=`Précipité ${d[5]} : la solution contient des <strong>ions ${d[6]}</strong>.`+(ik==="Fe"?"":" Attention : le zinc et l'aluminium donnent tous les deux un précipité blanc, ce test seul ne les distingue pas.")},1900)};
+$("ires").onclick=ireset;
+Object.keys(I).forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=I[k][0];b.setAttribute("aria-pressed",k===ik);b.onclick=()=>{ik=k;press($("iseg"),b);ireset()};$("iseg").appendChild(b)});ireset();
+
+/* ---------- Vie courante ---------- */
+for(let i=0;i<12;i++){const x=50+i*11;svg($("prain"),"path",{class:"am-rain",d:`M${x} 58 v8`,style:`animation-delay:${((i*.37)%.9).toFixed(2)}s`})}
+let pt;const P0="Une plaque de zinc toute neuve protège le toit. Que fait la pluie acide au fil des années ?";
+function pres(){clearTimeout(pt);$("pgo").disabled=false;$("prain").classList.remove("on");const z=$("pzn");z.style.transition="none";z.style.transform="";void z.getBoundingClientRect();z.style.transition="";$("px").textContent=P0}
+$("pgo").onclick=()=>{$("pgo").disabled=true;$("prain").classList.add("on");$("pzn").style.transform="scaleY(.35)";$("px").textContent="Les gouttes acides tombent sur le zinc, année après année…";
+  pt=setTimeout(()=>{$("prain").classList.remove("on");$("px").innerHTML="La plaque s'est amincie : une partie du zinc est partie avec l'eau, sous forme d'ions Zn<sup>2+</sup>."},reduce?0:4200)};
+$("pres").onclick=pres;pres();
+
+let at;const A0="Des rondelles de citron, couvertes de papier aluminium qui les touche.";
+function ares(){clearTimeout(at);$("ago").disabled=false;$("aholes").classList.remove("on");const h=$("ahand");h.style.transition="none";h.classList.remove("on");void h.getBoundingClientRect();h.style.transition="";$("ax").textContent=A0}
+$("ago").onclick=()=>{$("ago").disabled=true;$("ahand").classList.add("on");$("aholes").classList.add("on");$("ax").textContent="Les heures passent…";
+  at=setTimeout(()=>$("ax").innerHTML="Le papier est percé là où il touche le citron : l'acide a attaqué l'aluminium.",reduce?0:3100)};
+$("ares").onclick=ares;ares();
+
+const ci=[];for(let i=0;i<9;i++){const g=svg($("cions"),"g",{});svg(g,"circle",{r:9,fill:"#fff",stroke:"#d7263d","stroke-width":2});const t=svg(g,"text",{"text-anchor":"middle",y:3.5,"font-size":10,"font-weight":700,fill:"#b01c30","font-family":"JetBrains Mono, monospace"});t.textContent="H⁺";ci.push({g,x:65+(i%3)*45,y:60+Math.floor(i/3)*45,vx:(i%2?1:-1)*(28+i*3),vy:(i%3-1)*30+12})}
+const place=()=>ci.forEach(p=>p.g.setAttribute("transform",`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`));place();
+function can(v){$("cvern").style.opacity=v?1:0;const g=$("cpits");g.classList.remove("on");void g.getBoundingClientRect();if(!v)g.classList.add("on");
+  $("cx").innerHTML=v?"Le vernis (en jaune) sépare la sauce du métal : les ions H<sup>+</sup> rebondissent, la boîte reste intacte.":"La sauce touche directement le métal : les ions H<sup>+</sup> l'attaquent et creusent la paroi."}
+[...$("cseg").children].forEach((b,i)=>b.onclick=()=>{press($("cseg"),b);can(i)});can(0);
+if(!reduce){let l=0,v=false;new IntersectionObserver(e=>{v=e[0].isIntersecting}).observe($("cions").ownerSVGElement);
+  (function f(n){const dt=Math.min(.05,(n-l)/1000||0);l=n;if(v){ci.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<56||p.x>164){p.vx*=-1;p.x=Math.max(56,Math.min(164,p.x))}if(p.y<42||p.y>166){p.vy*=-1;p.y=Math.max(42,Math.min(166,p.y))}});place()}requestAnimationFrame(f)})(0)}
+
+/* ---------- QCM ---------- */
+const Q=[
+ ["Quand l'acide chlorhydrique attaque le fer, le gaz formé est :",["du dioxygène","du dihydrogène","du dioxyde de carbone"],1,"C'est le dihydrogène H₂, qui détone à la flamme."],
+ ["Quel métal ne réagit pas avec l'acide chlorhydrique ?",["le zinc","le fer","le cuivre"],2,"Le cuivre, l'argent et l'or ne réagissent pas avec cet acide."],
+ ["Pendant la réaction, l'atome de zinc :",["perd 2 électrons","gagne 2 électrons","ne change pas"],0,"Zn devient Zn²⁺ : il a perdu 2 électrons."],
+ ["Dans cette réaction, les ions Cl⁻ sont :",["des réactifs","des produits","des ions spectateurs"],2,"Ils sont présents avant et après, sans réagir."],
+ ["Pendant la réaction, le pH de la solution :",["diminue","augmente","reste égal à 1"],1,"Des ions H⁺ sont consommés : la solution devient moins acide."],
+ ["Dans quel récipient peut-on garder de l'acide chlorhydrique ?",["une bouteille en verre","un bidon en fer","une boîte en aluminium"],0,"Le verre ne réagit pas avec l'acide chlorhydrique, le fer et l'aluminium si."]
+];
+const f=$("qform");
+f.innerHTML=Q.map((q,i)=>`<fieldset class="q" id="q${i}" style="margin:0"><legend class="qt" style="padding:0">${i+1}. ${q[0]}</legend>${q[1].map((o,j)=>`<label for="q${i}o${j}"><input type="radio" name="q${i}" id="q${i}o${j}" value="${j}"> ${o}</label>`).join("")}<p class="fb" id="fb${i}"></p></fieldset>`).join("")+`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><button class="go" type="submit">Corriger</button><button class="chip" type="button" id="qreset">Recommencer</button><span class="score" id="score"></span></div>`;
+f.addEventListener("submit",e=>{e.preventDefault();let s=0;Q.forEach((q,i)=>{const c=f.querySelector(`input[name=q${i}]:checked`),box=$("q"+i),fb=$("fb"+i);const ok=c&&+c.value===q[2];if(ok)s++;box.className="q "+(ok?"right":"wrong");fb.className="fb "+(ok?"r":"w");fb.textContent=(ok?"Juste. ":c?"Faux. ":"Pas de réponse. ")+q[3]});$("score").textContent="Score : "+s+" / "+Q.length});
+$("qreset").onclick=()=>{f.reset();Q.forEach((q,i)=>{$("q"+i).className="q";$("fb"+i).textContent=""});$("score").textContent=""};
+})();
+</script>
+
+<script>
+(function(){
+var PAGE='Acides et métaux',KEY="like:"+PAGE,$=function(i){return document.getElementById(i)};
+function enc(o){return Object.keys(o).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(o[k])}).join("&")}
+function post(o){return fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:enc(o)})}
+var liked=false;try{liked=localStorage.getItem(KEY)==="1"}catch(e){}
+function show(){[$("likeBtn"),$("fabLike")].forEach(function(b){b.setAttribute("aria-pressed",liked)});$("likeTxt").textContent=liked?"Merci, tu aimes ce chapitre !":"J'aime"}
+function like(){if(liked)return;liked=true;try{localStorage.setItem(KEY,"1")}catch(e){}show();post({"form-name":"jaime",page:PAGE}).catch(function(){})}
+$("likeBtn").onclick=like;$("fabLike").onclick=like;
+$("fabCom").onclick=function(){$("avis").scrollIntoView({behavior:"smooth"});setTimeout(function(){$("cmsg").focus()},500)};
+$("cform").addEventListener("submit",function(e){e.preventDefault();var f=e.target,st=$("cstate");
+  if(!f.message.value.trim())return;
+  var d={"form-name":"commentaire",page:PAGE,prenom:f.prenom.value,message:f.message.value,"bot-field":f["bot-field"].value};
+  st.className="amsg";st.textContent="Envoi…";
+  post(d).then(function(r){if(!r.ok)throw 0;f.reset();st.textContent="Merci ! Ton message a bien été envoyé au professeur."}).catch(function(){st.className="amsg err";st.textContent="L'envoi n'a pas marché. Vérifie ta connexion et réessaie."})});
+show();
+})();
+</script>
+<script data-goatcounter="https://lelabodubrevet.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+</body>
+</html>
